@@ -1,8 +1,8 @@
-# Week 3
-
 ## RS485 Library
 
-I spent most of this week working on a library to allow a Raspberry Pi to communicate with up to 255 Arduinos over RS-485.  I would be adopting the protocol used in the DPEA Carousel of Physics.  In the original project, there was a single Arduino SerialMaster that controlled 15 Arduino SerialSlaves.  Each of these SerialSlaves was connected to 3-5 more Arduinos.  I was able to get an RPi to communicate with an Arduino with RS485 last week, so I began rewriting the SerialMaster portion of the library in Python.  I was able to keep SerialSlave the same for intial testing, although I planned on eventually expanding it.  
+I spent most of this week working on a library to allow a Raspberry Pi to communicate with up to 255 Arduinos over RS-485.  I would be adopting the protocol used in the DPEA Carousel of Physics.  In the original project, there was a single Arduino SerialMaster that controlled 15 Arduino SerialSlaves.  Each of these SerialSlaves was connected to 3-5 more Arduinos.  I was able to get an RPi to communicate with an Arduino with RS485 last week, so I began rewriting the SerialMaster portion of the library in Python, without altering the code in SerialSlave on the Arduino.  
+
+Translating this code into Python was tricky.  Both sending and receiving on the previous SerialMaster used interrupts and a complicated state system to determine what to send/expect next.  The program seemed to work well on the Arduino, but directly copying the code would make things unnecessarily complicated on the Pi.  Originally I planned on sending and receiving using a seperate python thread (so I could keep the same state system).  However, as I learned more about the protocol (like that only one packet can be sent at a time) I realized that this was both necessary and a terrible idea.
 
 By the end of Wednesday, I had made a Python class called `SerialMaster`.  `SerialMaster` can send and receive packets over a port on the RPi.  To test this code, I send stuff over `Serial` from the Arduino.  Because USB and RS485 operate on different ports, I can upload code and receive debug info while also sending commands in Python.  
 
@@ -18,7 +18,7 @@ typedef struct callable {
 
 I also created a 2 arrays of these `Callable` structs.  One for internal commands and one for user-defined commands.  Internal commands includes things such as `get_num_calls` which returns how many Callables are defined, and `get_nth_call` which returns the name of a callable in the array.  I created a bunch of `returns(...)` functions which act as a way of returning data from the Arduino.
 
-On Friday, I created the Python class `Arduino`.  It acts as a wrapper to the `SerialMaster`.  When constructed, it establishes a connection with the Arduino by collecting the names and command byte values for all defined `Callable`s using the built-in functions I defined on Thursday.  These `Callable`s are added to the Arduino object using `setattr`.  Basically, this allows you to write things like: 
+On Friday, I created the Python class `Arduino`.  It acts as a wrapper to the `SerialMaster`.  When constructed, it establishes a connection with the Arduino by collecting the names and command byte values for all defined `Callable`s using the internal functions I defined on Thursday.  These `Callable`s are added to the Arduino object using `setattr`.  This allows you to write incredibly simple code.  For instance, the following code will set pin 16 to the value of pin 12: 
 
 ```python3
 from SerialMaster import SerialMaster, Arduino
@@ -28,7 +28,7 @@ arduino = Arduino(SerialMaster(), 15) # 15 is address defined on Arduino
 arduino.set_pin_mode([12, 0]) # set pin 12 to INPUT
 arduino.set_pin_mode([16, 1]) # set pin 16 to OUTPUT
 
-value = arduino.digital_read(12, format_out=FORMAT_BYTE)
+value = arduino.digital_read(12, format_out=FORMAT_BYTE) # we want to get a single value; without format_out it would return a list with a single element
 
 arduino.digital_write([16, value]) 
 
