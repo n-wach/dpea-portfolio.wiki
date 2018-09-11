@@ -1,7 +1,6 @@
 # Week 3
 
-# RPi_RS485_AMIB
-## Communicating with AMIB via RS485
+## RS485 Library
 
 I spent most of this week working on a library to allow a Raspberry Pi to communicate with up to 255 Arduinos over RS-485.  I would be adopting the protocol used in the DPEA Carousel of Physics.  In the original project, there was a single Arduino SerialMaster that controlled 15 Arduino SerialSlaves.  Each of these SerialSlaves was connected to 3-5 more Arduinos.  I was able to get an RPi to communicate with an Arduino with RS485 last week, so I began rewriting the SerialMaster portion of the library in Python.  I was able to keep SerialSlave the same for intial testing, although I planned on eventually expanding it.  
 
@@ -21,7 +20,7 @@ I also created a 2 arrays of these `Callable` structs.  One for internal command
 
 On Friday, I created the Python class `Arduino`.  It acts as a wrapper to the `SerialMaster`.  When constructed, it establishes a connection with the Arduino by collecting the names and command byte values for all defined `Callable`s using the built-in functions I defined on Thursday.  These `Callable`s are added to the Arduino object using `setattr`.  Basically, this allows you to write things like: 
 
-```python
+```python3
 from SerialMaster import SerialMaster, Arduino
 
 arduino = Arduino(SerialMaster(), 15) # 15 is address defined on Arduino
@@ -49,7 +48,8 @@ In `setup`, add `serialSlave.open(9600, ADDRESS, 40)`
 
 Add the following:
 
-```//Required by SerialSlave:
+```C++
+//Required by SerialSlave:
 Callable callables[] = {
     //Your callables here
     //Format:
@@ -64,7 +64,7 @@ Connect the Arduino MIB to the RPi with an RS485 cable.  The RPi should be using
 
 Now in Python:
 
-```
+```python3
 from SerialMaster import SerialMaster, Arduino
 
 # create connection
@@ -91,7 +91,7 @@ Create a function of the type `void myFunction(byte dataLength, byte *data){...}
 
 Create a new Callable in callables.  Make sure your short name is no more than 16 characters long.  For instance:
 
-```
+```C++
 Callable callables[] = {
     //Your callables here
     //Format:
@@ -109,7 +109,7 @@ Data will be passed from the RPi to your function as an array with a given lengt
 
 All functions must be `void`.  To return something to the RPi, use `returns(...)`.  This sets what data will be sent back to the RPi when your function finishes.  There are several possible arguments for `returns(...)`:
 
-```
+```C++
 void returns(const char *string); //Returns a string (no more than 16 chars)
 void returns(byte dataLength, byte *dataArray); //Returns an array of data (no more than 16 bytes)
 void returns(byte value); //Returns a single byte;
@@ -138,5 +138,5 @@ If a function fails all 3 times, `Arduino.serial.status` will be set to `MASTER_
 
 # Guitar
 
-Next week, I will be working to teach Jack Pearson my library.  The DPEA Guitar project was built with an old, and inefficient communication library over USB.  We want to redo the code to use the new library.
+Next week, I will be working to teach Jack Pearson my library.  The DPEA Guitar project was built with an old, and inefficient communication library over USB.  We want to completely scrap the code to use the new library.
 
