@@ -17,12 +17,15 @@ We started googling, but came up empty handed.  We weren't aware of any big diff
 ## Hardware time!
 The first thing we had to do was replace the USB communication between the raspberry pi and arduino with RS485.  This would prove to be very troublesome and take the rest of the week.  The problem was that the Guitar only had room for a Pi inserted directly into a Slushengine.  There was no room to expand and add a bridge with an RS458 port.  Luckily, Mr. harlow had developed an external board that can be plugged into the slushengine to emulate the capabilities of the bridge.
 
-The board does three main things:
-* Steps the voltage from 3.3V from the Pi's TX/RX pins, to 5V for RS485
-* Allows the TX channel to be enabled/disabled (this is used on the Arduino, but on this board the TX channel is always enabled)
-* Converts the Pi's signal voltage to a differential voltage as required by the RS485 specification
+The board does two main things:
+* Steps the voltage from 3.3V from the Pi's TX/RX pins, to 5V for RS485 using a voltage stepper.
+* Converts the Pi's signal voltage to a differential voltage as required by the RS485 specification using a MAX489 chip.
 
-   
+[MAX895 pinout](https://imgur.com/DholVsk)
+
+This 
+
+
 
 
 
