@@ -21,7 +21,7 @@ The board does two main things:
 * Steps the voltage from 3.3V from the Pi's TX/RX pins, to 5V for RS485 using a voltage stepper.
 * Converts the Pi's signal voltage to a differential voltage as required by the RS485 specification using a MAX489 chip.
 
-[MAX895 pinout](https://imgur.com/DholVsk)
+![MAX895 pinout](https://github.com/n-wach/Portfolio/wiki/img/MAX489.png)
 
 Anyways, we hooked up the board to the Pi, grabbed 5 volts from a pin on the Arduino and plugged in the RS485 cable.  We turned on power, spun up an instance of Python, and tried to connect.  It didn’t work.  We got out the Logic Analyzer and began working backwards to find the problem.  Eventually, we realized that our (Mr. Harlow and me) understanding of the RX/TX perspective was backwards.  The board was made assuming TX and RX were from the perspective of the Pi.  However, it turns out they were from the perspective of the Slave.  This is actually standard notation!  
 
