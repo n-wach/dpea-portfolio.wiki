@@ -23,6 +23,19 @@ On Wednesday I finished implementing steps 1, 2, and 3.  Step 3 was tricky, and 
 
 I skipped steps 4 and 5, and had the guitar play the first possible subset for each frame as it moved through the song.  However the song sounded terrible.  After class, I realized this was because I forgot to have the guitar move to the correct fret when it went to play an array of positions.
 
+## Improvements
+A MIDI file consists of a list of messages.  Each message has a command, note, velocity and time.  As I read these frames, I keep track of the notes that are held down whenever a message has a non-zero time.  These groups of messages and their respective duration are refereed to as a "frame".  However, I did not realize the following:
+
+> There is a special case if the velocity is set to zero. The NOTE ON message then has the same meaning as a NOTE OFF message, switching the note off.
+
+Anyways, this caused some confusion as some MIDI files only have `note_on` commands, and my program quickly jammed up.  I addressed this issue and got twinkle-twinkle little star to "play".  Although, I still hadn't added features 4 and 5 so the notes were very choppy.  There were also some issues with how I was creating "frames".  I put in a temporary fix and will address the issue at a later date.  I decided to halt progress until we have installed a faster stepper motor.  
+
+## SSH
+
+
+
+
+
 
 
 
