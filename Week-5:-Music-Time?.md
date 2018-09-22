@@ -28,13 +28,18 @@ A MIDI file consists of a list of messages.  Each message has a command, note, v
 
 > There is a special case if the velocity is set to zero. The NOTE ON message then has the same meaning as a NOTE OFF message, switching the note off.
 
-Anyways, this caused some confusion as some MIDI files only have `note_on` commands, and my program quickly jammed up.  I addressed this issue and got twinkle-twinkle little star to "play".  Although, I still hadn't added features 4 and 5 so the notes were very choppy.  There were also some issues with how I was creating "frames".  I put in a temporary fix and will address the issue at a later date.  I decided to halt progress until we have installed a faster stepper motor.  
+Anyways, this caused some confusion as some MIDI files only have `note_on` commands, and my program quickly jammed up.  I addressed this issue and got twinkle-twinkle little star to "play".  Although, I still hadn't added features 4 and 5 so the notes were very choppy.  There were also some issues with how I was creating "frames".  I put in a temporary fix and will address the issue at a later date.  
 
-## SSH
+## Friday
+On Friday I cleaned up a lot of the frame generation code.  I forced held-notes to continue uninterrupted across frames.  This unfortunately made several frames impossible to play so for the moment my code will skip any unplayable frame (I plan on determining which to discard at a later date).  
 
+I was able to play Twinkle Twinkle little star pretty well now, and proper path finding is getting closer and closer to a reality.  I want to be sure the code is going to be clean enough for that.  When we have to drop a note I might assign a weight to each note for use with pathfinding and based on some music theory—-we’ll see. 
 
+On Friday Jack and I were also got to show our progress to Mr. Shaeer.  He wants us to demonstrate an ability to play chords (rather than notes) while a person strums the strings.  Playing generic chords will be a little hard to add to my current code base.  I’ll need to add positions for the notes when there are no pistons down a string and add the muting pistons.  I think I want to separate the user-play mode from the hammer/release, self-playing mode, they’re just too different.  I will see if this is necessary as my current framework continues to mature.  
 
+We also shared two ideas with Mr. Shaeer—-adding a microphone to hardware so we can tell when a user strums the guitar (we may want to wait for a strum before changing the chords as opposed to a fixed amount of time), and adding a piston or some way of starting the autotuning process.  
 
+Next week I will continue to work on the guitar framework, this time focusing on the ability to play chords.  
 
 
 
