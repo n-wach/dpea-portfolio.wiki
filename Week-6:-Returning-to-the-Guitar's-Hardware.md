@@ -19,5 +19,5 @@ Also, Blake got the new ODrive motor working outside of the Guitar, and it is in
 # The ODrive
 On Wednesday I learned that Callahan would be working on the mute bar.  I know he'll get it designed/manufactured/working beautifully, so have transitioned focus to installing the ODrive.  We had to make room for a pretty sizeable circuit board.  I removed almost all the wiring in the Guitar and took out the slushengine and 12v power supply.  I got rid of a lot of dirt and dust that had accumulated, and started rewiring.  The wire situation has drastically improved.  Without the slushengine, I had to modify the RS485 connector to integrate directly into the Raspberry Pi.  This was pretty easy after I found some reference sheets.
 
-# Friday
-
+# More testing
+ODrive is looking great.  We talked to the hardware group and Ethen Whetter will be making the board for the odrive, and a rack for the 12v power supply.  I worked with Jack on some of the GUI code.
