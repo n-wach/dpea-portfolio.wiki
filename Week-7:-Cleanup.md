@@ -1,5 +1,5 @@
 ## Finishing piston installation
-Callahan had finished installing the 6 mute pistons, and someone had screwed on the 24v relay board for the new pistons.  The Arduino multinterface board and two expansion boards only provide 20 of the 24 required 24v signals for the pneumatic solenoids.  On Monday I began wiring the relays to the pistons and power.  I also attached the Arduinos to the relays.  Working on the news of tubes and wires made me want to organize them before we put everything back together.
+Callahan had finished installing the 6 mute pistons, and someone had screwed on the 24v relay board for the new pistons.  The Arduino multinterface board and two expansion boards only provide 20 of the 24 required 24v signals for the pneumatic solenoids.  On Monday I began wiring the relays to the pistons and power.  I also attached the Arduinos to the relays.  Working on the news of tubes and wires made me want to organize them before we put everything back together. Getting this dialed in took until the end of Wednesday.
 
 ## Tube organization and 3D printing
 On Thursday I designed a small part that will hold the pneumatic tubes together. Unfortunately I was unable to print it in the DPEA.  It seemed like the part was too small for the printers in the DPEA.  I printed out several of these pieces when I got home.  
