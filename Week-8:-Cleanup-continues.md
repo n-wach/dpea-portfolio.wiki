@@ -8,10 +8,8 @@ On Tuesday, I put the 4 power cables going to the 4 relays in a snakeskin wrap, 
 
 Jack finished making the 20 wires for the pneumatics, so we began the gruelling process of unscrewing the old wires and screwing in the new.  After we finished the 4 going to the Arduino MIB, I put them in a snakeskin.  We were unsure how to route the remaining 16 wires, leaving the issue for Thursday (Wednesday was Senior Activities Day).
 
-
-
 # Thursday
-
+Finished snakeskins, cleaned up other wires.  Connected surface and got that set up
 
 # Friday
-
+Started to work on software again! ODrive didn't work--troubleshooting
