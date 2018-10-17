@@ -9,7 +9,16 @@ On Tuesday, I put the 4 power cables going to the 4 relays in a snakeskin wrap, 
 Jack finished making the 20 wires for the pneumatics, so we began the gruelling process of unscrewing the old wires and screwing in the new.  After we finished the 4 going to the Arduino MIB, I put them in a snakeskin.  We were unsure how to route the remaining 16 wires, leaving the issue for Thursday (Wednesday was Senior Activities Day).
 
 # Thursday
-Finished snakeskins, cleaned up other wires.  Connected surface and got that set up
+On Thursday morning, Jack and I finished installing the remaining wires.  Below is a diagram of the wiring, showing how we routed each bus.
+
+![Wiring](https://i.imgur.com/FqGw5ew.png)
+
+After celebrating, I started to work with my [Microsoft Surface Tablet](https://www.adorama.com/miklh00001.html).  I connected power to the Guitar's Raspberry Pi and monitor, and followed Mr. Harlow's instructions to configure the network.  I was really excited to finally be using a proper IDE.  Later at work (FLIR), I actually decided to use a similar setup to execute in a linux environment from my windows machine.
 
 # Friday
-Started to work on software again! ODrive didn't work--troubleshooting
+On Friday we turned on the entire Guitar project.  And to our surprise, nothing immediately burst into flames.  I began modifying our code.  First, I tested and reprogrammed the Arduino so the mute pistons were added to the `PISTON_PIN_MAP`. 
+Then, I started to work with the ODrive.  Blake had developed a module for controlling the ODrive motors so I started by adding that to the project.  However, as I began to use it, I was unable to get the motor to move.  The ODrive confirmed the motor's existence, but any calls other that `calibrate` did nothing.  I talked with Blake, who would take a look during 6th period. 
+
+When I came in during 6th, Blake said that the ODrive was not longer even detecting the motors.  Eventually, we discovered this was due to the USB Port on the Raspberry Pi.  Switching the port allowed the ODrive to detect the motor, but it still wouldn't move!  
+
+For the last 10 minutes of 6th period, I broke apart some circuit boards--pretty fun stuff.
