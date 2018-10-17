@@ -16,7 +16,7 @@ On Thursday morning, Jack and I finished installing the remaining wires.  Below 
 After celebrating, I started to work with my [Microsoft Surface Tablet](https://www.adorama.com/miklh00001.html).  I connected power to the Guitar's Raspberry Pi and monitor, and followed Mr. Harlow's instructions to configure the network.  I was really excited to finally be using a proper IDE.  Later at work (FLIR), I actually decided to use a similar setup to execute in a linux environment from my windows machine.
 
 # Friday
-On Friday we turned on the entire Guitar project.  And to our surprise, nothing immediately burst into flames.  I began modifying our code.  First, I tested and reprogrammed the Arduino so the mute pistons were added to the `PISTON_PIN_MAP`. 
+On Friday we turned on the entire Guitar project.  To our surprise, nothing immediately burst into flames!  Thinking the hardware was installed, I began modifying our code.  First, I tested and reprogrammed the Arduino so the mute pistons were added to the `PISTON_PIN_MAP`. 
 Then, I started to work with the ODrive.  Blake had developed a module for controlling the ODrive motors so I started by adding that to the project.  However, as I began to use it, I was unable to get the motor to move.  The ODrive confirmed the motor's existence, but any calls other that `calibrate` did nothing.  I talked with Blake, who would take a look during 6th period. 
 
 When I came in during 6th, Blake said that the ODrive was not longer even detecting the motors.  Eventually, we discovered this was due to the USB Port on the Raspberry Pi.  Switching the port allowed the ODrive to detect the motor, but it still wouldn't move!  
