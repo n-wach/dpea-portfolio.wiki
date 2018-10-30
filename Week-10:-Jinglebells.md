@@ -6,6 +6,6 @@ On Tuesday I learned about networkx, and added start and end nodes to the `FretN
 
 # Wednesday
 
-On Wednesday, I finally started up the guitar, and ran the program.  As always, there were several minor bugs and problems, but after 10 minutes of troubleshooting, the program executed successfully.  The first song I played was Jinglebells!  Here’s a video:
+On Wednesday, I finally started up the guitar, and ran the program.  As always, there were several minor bugs and problems, but after 10 minutes of troubleshooting, the program executed successfully.  The first song I played was Jinglebells!  Here’s a video: https://drive.google.com/open?id=16HDzGbWyWja0mkWyAnZOApWdhRgTk-aP
 
 I tried playing other songs with varying success for the remainder of the day.  `Guitar.PLAY_MODE_STRUM` doesn’t work very well, and likely won’t work well until we have a visual aid for when to strum.
