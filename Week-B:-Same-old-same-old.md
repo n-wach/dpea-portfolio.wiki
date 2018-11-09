@@ -18,7 +18,8 @@ On Thursday, some 3rd graders from Brandon elementary school were coming to the 
 One of the 3rd graders managed to break the Newton's cradle.  If you tap the "Scoop" button twice, before the animation moves it off the screen, the scoop code is run twice, in parallel.  This means the motors move twice as far for everything, which is bad.  We go this fixed a few hours before it was set to be shipped to San Francisco.
 
 # Friday
-The Guitar is almost done!  Path finding weights are calculated using actual travel time, we drop notes when we cant play frames, and shift notes if they're off the Guitar.
+The Guitar is almost done!  Path finding weights are calculated using actual travel time, we drop notes when we cant play frames, and shift notes if they're off the Guitar.  Note dropping is simple, drop the lower sustained note until we can play or we run out of sustained notes, then drop the lowest rising note.  Jack is working on a function using music21 that will better determine which notes to drop using fancy music theory stuff.
 
-Now we're transitioning to `Guitar.PLAY_MODE_STRUM`.  That means getting the mute pistons dialed in.  
+Seeing as `Guitar.PLAY_MODE_HAMMER` is basically done, we're transitioning to `Guitar.PLAY_MODE_STRUM`.  That means getting the mute pistons dialed in.  In their current configuration, they are able to mute the strings, but cause the strings to vibrate when retracting.  We raised the mutes to just barely touch when the strings are pushed in fret 9.  It sounds good in this fret, but fails in any other because the strings change angle.  
 
+We also laser cut and installed a new mute mounting plate with slots so we can adjust in forwards and backwards.
