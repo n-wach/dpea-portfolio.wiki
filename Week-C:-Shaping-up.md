@@ -24,6 +24,6 @@ Jacob was able to make a very simple MIDI file with 3 chords all in fret 9 today
 
 On problem with the proposed solution is that the pistons will be in the way of anyone trying to strum the strings.  One idea I had was to drill holes in the Guitar and have the pistons fire up from below.  After talking with Mr. Harlow, it seems that this is a viable solution, as this part of the Guitar is all wood, with no electronics that would have to move. 
 
-Seeing as the project is about to enter another stage of hardware/design (and now that the physical Guitar is no longer necessary for UI development), I'm starting to think about what other projects I can pivot towards.
+Seeing as the project is about to enter another stage of hardware/design (and now that the physical Guitar is no longer necessary for UI development), I'm starting to think about what other projects I can pivot towards.  I might try to cleanup some of our hardware code, or make a new UI for the Newton's Cradle.  
 
-I left for New York Wednesday morning, thus unable to work on the Guitar for the rest of the week.
+I left for New York Wednesday morning, thus unable to work for the rest of the week.
