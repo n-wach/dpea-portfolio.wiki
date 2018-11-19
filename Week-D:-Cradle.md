@@ -70,3 +70,13 @@ Modified ball image for integration tomorrow:
 
 ![](https://i.imgur.com/gGuPm1f.png)
 
+# Thursday
+Talked to shaeer, had other students try UI.  Made small changes:
+
+ball stops in down if was up and going opposite
+
+# Friday
+
+
+
+
