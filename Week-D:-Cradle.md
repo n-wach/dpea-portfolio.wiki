@@ -75,8 +75,14 @@ Talked to shaeer, had other students try UI.  Made small changes:
 
 ball stops in down if was up and going opposite
 
-# Friday
+started reprogramming hardware
 
+# Friday
+fix animation bug by creating new attribute r
+
+cleanup
+
+finished reprogramming hardware; notable changes:
 
 
 
