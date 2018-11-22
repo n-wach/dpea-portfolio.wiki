@@ -1,7 +1,7 @@
 # Tuesday
 On Tuesday, we installed new feet on the 18 hammering pistons.  The old feet were simply rubber cylinders with holes, held in by friction at various depths.  The new feet are made of a solid plastic, which has been tapped.  Because the feet are solid and might break the strings, we plan on gluing rubber pads onto the bottom of the feet at a later date.  To secure the feet, we put a small nut onto the piston, followed by the foot.  We screwed them all up as high as they could go, then twisted the nut backwards, into the foot, to lock them in place.
 
-We performed a similar operation on the mute pistons to secure them in place.  However it is not apparent that we'll need to move the mute pistons to the ends of the strings.
+We performed a similar operation on the mute pistons to secure them in place.  However it is now apparent that we'll need to move the mute pistons to the ends of the strings.
 
 # Wednesday
 On Wednesday, I wanted to work on something different.  I got Jacob setup on the Guitar so he can try out his MIDI files without me, but he soon discovered a few bugs in my code.  For instance, for a tab that can be played in any position (open strings and no notes), I set `Position.fret=-1`.  This is used in my pathfinding code to create `FretNode`s at every fret.  However, when playing back the song, for each `FretNode`, I would check the fret with `FretNode.positions[0].fret` instead of `FretNode.fret`.  Usually this wasn't a problem, but when `Position.fret==-1`, the `Guitar` would play `FRETS[-1]`, which is the highest fret.  This was an easy fix, as `FretNode.fret` held the intended fret.  I did, however, have to iterate through all the `Position`s to update their frets because `Guitar.set_positions` relies on `Position.fret`.
@@ -120,18 +120,56 @@ I also modified ball image for integration tomorrow, because the old one had a b
 ![](https://i.imgur.com/gGuPm1f.png)
 
 # Thursday
-Talked to shaeer, had other students try UI.  Made small changes:
 
-ball stops in down if was up and going opposite
+I added the new Image to the program, replacing my gray circle in `Ball`.  I now have to rotate the canvas so the ball is drawn with the correct shadow/reflection:
+```
+<Ball>:
+    size: 150, 150
+    canvas.before:
+        PushMatrix
+        Rotate:
+            angle: -self.parent.rotation
+            origin: self.center
+    canvas.after:
+        PopMatrix
+    ...
+    Image:
+        source: "Kivy/Images/steel_ball_crisp.png"
+        pos: root.pos
+        size: root.size
+```
 
-started reprogramming hardware
+
+On Thursday, I showed the new GUI to Mr. Shaeer, had other students try it.  We settled on a few changes:
+* If a ball is left, and swiped right, it will move down.
+* Tapping a ball that is down should be more predictable.
+* Some visual and implementation bugs with rapidly tapping/swiping balls need to be fixed.
+
+The first was easy to implement, I just added an `if` in the `ball_left` and `ball_right` functions of the `Cradle`.
+
+For the second, I created a new attribute for `BallString`, a string named `name`.  `Cradle` sets `name` to `"left"`, `"middle-left"`, `"middle"`, `"middle-right"`, and `"right"`.  Then I use a series of `if`s to move the ball according to its name.  `"middle"` always goes right.
+
+The third was a little tricky, so I held off until Friday while taking note of the bugs.
+
+I also wanted to understand and clean up the hardware code for the Newton's Cradle.  I created some helper functions to set speeds and positions for the vertical and horizontal motors.  I was able to reuse the constants from the old program (although they seem pretty random), which was nice.  By the end of Thursday, I had remade the scooping code for situations with fewer than 5 balls.
 
 # Friday
-fix animation bug by creating new attribute r
+There were three main causes for the bugs I noticed on Thursday:
+* multiple touches
+* invalid states because of animations
+* swipe/tap mishap
 
-cleanup
+I created a global field in Ball so I pay attention to one touch at a time.  
 
-finished reprogramming hardware; notable changes:
+I created a new attribute, `r` that holds the state of the `BallString`, separated from its animated `rotation`.  I changed all of my code to use this attribute, except for the animations.
 
+There was also an edge case where touches would be considered neither taps nor swipes.  I fixed this and made it such that swipes greater than 150 pixels do not wait for a `touch_up` event.
 
+I also finished the code for 5 ball scoops, meaning the project was again fully functional.  
 
+Notable hardware code changes:
+* Faster scoops as some of the 5 ball scoop movements are now parallelized
+* Faster release (moving slowly before dropping does nothing)
+* Cleaner code
+
+When we return to break, I'll check in with Mr. Shaeer again before either returning to the Guitar or moving to another project.
