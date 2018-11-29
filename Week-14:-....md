@@ -14,4 +14,23 @@ I also put the “Newton’s Cradle” in a yellow box and made some small adjus
 
 Lastly, I changed some of the scooping code in an attempt to speed it up.  This was moderately successful.  
 
+# Tuesday
+Fixed final bugs with Newton's Cradle, let it go
+Guitar merging
+Guitar interview prep
+
+# Wednesday
+Soldering for ODrive
+Guitar merging (continued)
+* Kivy issues + new image
+
+# Thursday
+Absent
+
+# Friday
+...
+
+
+
+
 
