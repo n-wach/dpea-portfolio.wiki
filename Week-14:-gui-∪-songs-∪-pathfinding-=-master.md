@@ -16,19 +16,27 @@ Lastly, I changed some of the scooping code in an attempt to speed it up.  This 
 
 # Tuesday
 Fixed final bugs with Newton's Cradle, let it go
+
 Guitar merging
+
 Guitar interview prep
 
 # Wednesday
 Soldering for ODrive
+
 Guitar merging (continued)
+
 * Kivy issues + new image
 
 # Thursday
 Linear slider
+
 Guitar merging (finished)
+
 * Kivy fixed with new image and os.environ["DISPLAY"] = ":0.0"
+
 * Deleted all branches!
+
 Showed Mr. Harlow some of giffer-reborn 2.0
 
 
