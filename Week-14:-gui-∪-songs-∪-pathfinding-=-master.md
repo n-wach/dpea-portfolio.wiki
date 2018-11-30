@@ -25,7 +25,12 @@ Guitar merging (continued)
 * Kivy issues + new image
 
 # Thursday
-Absent
+Linear slider
+Guitar merging (finished)
+* Kivy fixed with new image and os.environ["DISPLAY"] = ":0.0"
+* Deleted all branches!
+Showed Mr. Harlow some of giffer-reborn 2.0
+
 
 # Friday
 ...
