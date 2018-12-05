@@ -15,13 +15,21 @@ I also put the “Newton’s Cradle” in a yellow box and made some small adjus
 Lastly, I changed some of the scooping code in an attempt to speed it up.  This was moderately successful.  
 
 # Tuesday
-Fixed final bugs with Newton's Cradle, let it go
 
-Guitar merging
+Tuesday morning, I spent some time testing the Newton’s Cradle.  There was a very rare case that would cause the scoops could rise between two balls when attempting to stop them from moving.  To fix this, I simply increased the amount of time waiting on the pause screen between scoops.  We ran some trials and it seemed to work so I handed it off to be thrown in the transport truck.
 
-Guitar interview prep
+Next, Jack and I worked to merge GUI, pathfinding, and songs into master.  Luckily, all of the braches were developed in their own folders with separate files.  Nevertheless, it took quite a few attempts to get them all together using pycharm.  I recently had to enable Two-Factor Authentication for work, so logging into github was a pain.  By the end of the day we had everything under the master branch.
+
+Unfortunately, Jack had developed the GUI on his surface tablet, and when we moved to raspberry pi, some of the graphics got screwed up.  That meant hooking up `Conductor` and `GUI` would have to wait.
+
+During 6th period, DP News was going to come in for an interview about the Guitar.  We chose some songs to play and cleaned up a little bit to prepare.  The interview went fine.
 
 # Wednesday
+
+For the drawing table project, we intend to use two ODrives in parallel.  This is because a pulley system would require a redesign, and a single motor would likely tweak our linear-slides.  Before we jump straight to installing the ODrives, we want to make sure that they can work together.  ODrives need to calibrate on startup, and the high precision of their encoders might result in oscillations as the motors fight each other.  To experiment, we are modifying our ODrive testing bed to have mounts for two parallel motors.
+
+As with every new ODrive install, we need to solder on header pins for a new ODrive circuit board.  I started working on this, but a bad soldering iron tip was giving me some trouble.  Luckily, Mr. Harlow soon came to the rescue, providing me with a brand new tip.  
+
 Soldering for ODrive
 
 Guitar merging (continued)
@@ -49,7 +57,6 @@ Created new branches:
 * statistics - Jack will be adding a way to store the number of times a song has been played as well as keeping an average rating (out of 5).
 
 * merging - I will be connecting Jack's GUI code to my `Conductor` and guitar-controlling code.
-
 
 
 
