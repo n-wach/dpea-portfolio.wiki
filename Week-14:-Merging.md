@@ -34,18 +34,20 @@ Issues with Jack's GUI code continued, and somehow the kivy install on the Pi st
 
 # Thursday
 
-Guitar merging (finished)
+The majority of Thursday was spent getting the new image up to speed.  I installed our dependencies, which are now quite extensive.  We struggled with the fabled `No window provider found`, but eventually found a solution.  Adding the following code before importing Kivy worked:
 
-* Kivy fixed with new image and os.environ["DISPLAY"] = ":0.0"
+```python
+import os
+os.environ["DISPLAY"] = ":0.0"
+```
 
-* Deleted all branches!
+We also deleted all branches from Github, and will talk about plans tomorrow.
 
-Showed Mr. Harlow some of giffer-reborn 2.0
-
+Paul and I also showed Mr. Harlow the improvements we’d made to giffer-reborn.  
 
 # Friday
 
-Created new branches:
+On Friday we discussed future plans.  Here’s the plan, we’ll see how it goes:
 
 * showcase - Jacob will make a MIDI file that was a mashup of recognizable songs that sound good on Guitar
 
