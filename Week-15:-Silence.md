@@ -20,7 +20,7 @@ Wanted to tackle Twinkle Twinkle Little Star
 
 Twinkle Twinkle still not working, attempting to display graph reveals that graph is not completely connected...
 
-
+Prepare for open house
 
 
 
