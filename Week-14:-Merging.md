@@ -49,11 +49,11 @@ Paul and I also showed Mr. Harlow the improvements we’d made to giffer-reborn.
 
 On Friday we discussed future plans.  Here’s the plan, we’ll see how it goes:
 
-* showcase - Jacob will make a MIDI file that was a mashup of recognizable songs that sound good on Guitar
+* `showcase` - Jacob will make a MIDI file that was a mashup of recognizable songs that sound good on Guitar
 
-* statistics - Jack will be adding a way to store the number of times a song has been played as well as keeping an average rating (out of 5).
+* `statistics` - Jack will be adding a way to store the number of times a song has been played as well as keeping an average rating (out of 5).
 
-* merging - I will be connecting Jack's GUI code to my `Conductor` and guitar-controlling code.
+* `merging` - I will be connecting Jack's GUI code to my `Conductor` and guitar-controlling code.
 
 
 
