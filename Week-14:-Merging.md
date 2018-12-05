@@ -30,14 +30,9 @@ For the drawing table project, we intend to use two ODrives in parallel.  This i
 
 As with every new ODrive install, we need to solder on header pins for a new ODrive circuit board.  I started working on this, but a bad soldering iron tip was giving me some trouble.  Luckily, Mr. Harlow soon came to the rescue, providing me with a brand new tip.  
 
-Soldering for ODrive
-
-Guitar merging (continued)
-
-* Kivy issues + new image
+Issues with Jack's GUI code continued, and somehow the kivy install on the Pi stopped working (classic `No window provider found`).  We decided to take this as an opportunity to install Paul's new image and do a fresh install of kivy and other dependencies.  Unfortunately, this image wouldn't be copied until tomorrow.
 
 # Thursday
-Linear slider
 
 Guitar merging (finished)
 
