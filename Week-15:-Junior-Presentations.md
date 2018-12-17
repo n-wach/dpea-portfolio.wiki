@@ -7,7 +7,7 @@
 * Now we predominantly use Raspberry Pi, but Arduino still very useful
   * Guitar
   * One calorie workout
-* Bernoulli
+  * Bernoulli
 * I made a python library that can call functions on Arduino: 
 
 ```python
