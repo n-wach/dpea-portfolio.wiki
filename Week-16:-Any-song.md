@@ -10,7 +10,13 @@ I also modified the pathfinding code.  In cases where it cannot pathfind from `s
 
 # Tuesday
 
-The best way to figure out the strange 
+`FretNodes` are created under the following conditions:
+
+If no notes are being played, create a `FretNode` for every fret on the Guitar.
+
+Otherwise for each tabulation we can play, create a `FretNode` for that fret.  It's important to note that a tabulation is only playable if its fret is also one of the previous frame's fret nodes.
+
+
 
 
 # Wednesday
