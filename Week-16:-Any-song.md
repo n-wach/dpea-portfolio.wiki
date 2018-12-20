@@ -4,10 +4,13 @@ This week, most of 2nd period was consumed by Junior presentations.  For details
 
 # Monday
 
+On Monday I fixed some minor bugs with the integration between GUI and Conductor.  I am keeping things still pretty hacky because we plan on doing a proper recode/unification soon.
 
+I also modified the pathfinding code.  In cases where it cannot pathfind from `start_node` to `end_node`, it removed the last node, reconnects all of the last `FretNodes` to the `end_node` and tries pathing again.  Running this on Twinkle Twinkle produced some very interesting results.  We could reach node 20 out of 32, but not 21.  However if we started at node 10, we could reach 32. 
 
 # Tuesday
 
+The best way to figure out the strange 
 
 
 # Wednesday
