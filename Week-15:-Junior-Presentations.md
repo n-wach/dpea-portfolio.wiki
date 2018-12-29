@@ -42,7 +42,7 @@ void halveData(byte len, byte* data) {
 
 ## Guitar
 
-* Started because it needed 
+* Started because it needed Arduino over RS-485 to control 24 digital pins for pistons
 * Variety of disciplines
   * Electrical
   * Hardware
