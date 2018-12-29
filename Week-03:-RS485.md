@@ -120,7 +120,7 @@ More will be added as necessary.
 
 Because packets can be sent up to 3 times, it is important that your code not rely on the number of times it is called.  For instance, it would be a bad idea to have a function toggle a pin.  It would be better to keep track of the pin value on the RPi and send commands that set it.  See below for handling situations where function calls fail all 3 times.
 
-Of course, if you are following this guide and getting any failed function calls, something is probably amiss.
+Of course, if you are following this guide and getting any failed function calls, something is probably amiss.  This library has been in production for dozens of hours and has encountered no failed calls.
 
 ## RPi side:
 
