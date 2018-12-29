@@ -2,9 +2,9 @@
 
 I spent most of this week working on a library to allow a Raspberry Pi to communicate with up to 255 Arduinos over RS-485.  I would be adopting the protocol used in the DPEA Carousel of Physics.  In the original project, there was a single Arduino SerialMaster that controlled 15 Arduino SerialSlaves.  Each of these SerialSlaves was connected to 3-5 more Arduinos.  I was able to get an RPi to communicate with an Arduino with RS485 last week, so I began rewriting the SerialMaster portion of the library in Python, without altering the code in SerialSlave on the Arduino.  
 
-Translating this code into Python was tricky.  Both sending and receiving on the previous SerialMaster used interrupts and a complicated state system to determine what to send/expect next.  The program seemed to work well on the Arduino, but directly copying the code would make things unnecessarily complicated on the Pi.  Originally I planned on sending and receiving using a seperate python thread (so I could keep the same state system).  However, as I learned more about the protocol (like that only one packet can be sent at a time) I realized that this was both necessary and a terrible idea.
+Translating this code into Python was tricky.  Both sending and receiving on the previous SerialMaster used interrupts and a complicated state system to determine what to send/expect next.  The program seemed to work well on the Arduino, but directly copying the code would make things unnecessarily complicated on the Pi.  Originally I planned on sending and receiving using a seperate python thread (so I could keep the same state system).  However, as I learned more about the protocol (like that only one packet can be sent at a time) I realized that this was both unnecessary and a terrible idea.
 
-By the end of Wednesday, I had made a Python class called `SerialMaster`.  `SerialMaster` can send and receive packets over a port on the RPi.  To test this code, I send stuff over `Serial` from the Arduino.  Because USB and RS485 operate on different ports, I can upload code and receive debug info while also sending commands in Python.  
+By the end of Wednesday, I had made a Python class called `SerialMaster`.  `SerialMaster` can send and receive packets over a port on the RPi.  To test this code, I send stuff over `Serial` from the Arduino.  Because USB and RS-485 operate on different ports, I can upload code and receive debug info over USB while also sending commands in Python over RS-485.  
 
 On Thursday, I began writing some code on the Arduino to make a map between command byte value and function to call.  I created the following type definitions:
 
@@ -25,6 +25,7 @@ from SerialMaster import SerialMaster, Arduino
 
 arduino = Arduino(SerialMaster(), 15) # 15 is address defined on Arduino
 
+# many built in arduino functions are already defined as internal callables in SerialSlave on the arduino
 arduino.set_pin_mode([12, 0]) # set pin 12 to INPUT
 arduino.set_pin_mode([16, 1]) # set pin 16 to OUTPUT
 
