@@ -18,3 +18,11 @@ GUI drastically slowed down playing
 
 Moved `start_time` to directly after `sleep`
 
+# Wednesday
+
+
+# Thursday
+
+
+# Friday
+
