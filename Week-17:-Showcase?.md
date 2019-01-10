@@ -16,13 +16,16 @@ I Fixed pistons being backwards
 
 GUI drastically slowed down playing
 
-Moved `start_time` to directly after `sleep`
-
 # Wednesday
 
+Moved `start_time` to directly after `sleep`
+
+Big improvement
 
 # Thursday
 
 
+
 # Friday
+
 
