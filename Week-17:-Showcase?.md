@@ -24,8 +24,22 @@ Big improvement
 
 # Thursday
 
+We talked to Sean from MOXI about doing a showcase.
 
+Prepared by attaching cardboard.
+
+Added Current playing song to guitar display.  Occasional crashes.
+
+Sometimes "Draw callback returned invalid params. Expect Corruption.".  This was bad.
 
 # Friday
 
+We loaded guitar into car.  Took a while cause it was big and first 2 cars were too small.
+
+Eventually Jacob's mom brought their [Honda Odyssey](https://shop.honda.com/odyssey.aspx), which had plenty of space.
+
+
+# MOXI
+
+On January 2nd, we went to MOXI
 
