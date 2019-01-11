@@ -39,6 +39,10 @@ Then, I wrote a simple Python script to read in all MIDI messages of a MIDI file
 
 # Thursday
 
+Newton’s Crdle
+Added progress bar
+Removed pause screen
+Set_visible
 
 
 # Friday
