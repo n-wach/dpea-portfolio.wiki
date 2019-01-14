@@ -47,5 +47,9 @@ Set_visible
 
 # Friday
 
-
+Kivy got messed up
+Worked on trying to fix kivy, strange issues
+Tried making new image
+Blake installed new Encoder
+Did some shopping to find Mixer and Compressor
 
