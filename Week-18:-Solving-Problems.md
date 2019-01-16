@@ -39,17 +39,25 @@ Then, I wrote a simple Python script to read in all MIDI messages of a MIDI file
 
 # Thursday
 
-Newton’s Crdle
+Newton’s Cradle
+
 Added progress bar
+
 Removed pause screen
+
 Set_visible
 
 
 # Friday
 
 Kivy got messed up
+
 Worked on trying to fix kivy, strange issues
+
 Tried making new image
+
 Blake installed new Encoder
+
 Did some shopping to find Mixer and Compressor
+
 
