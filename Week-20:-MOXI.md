@@ -17,6 +17,8 @@ sudo raspi-config
 
 Bernoulli wire mesh.
 
+More Guitar planning
+
 # Thursday
 
 Help Blake finalize Bernoulli.
