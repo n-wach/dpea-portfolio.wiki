@@ -1,14 +1,14 @@
 # Monday
 
-
+Subfrets
 
 # Tuesday
 
-
+Strum - silenced pistons
 
 # Wednesday
 
-
+Strum
 
 # Thursday
 
