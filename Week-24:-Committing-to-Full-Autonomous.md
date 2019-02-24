@@ -18,8 +18,13 @@ During 3rd I talked with Mr. Harlow about the future of the Guitar project.  We'
 
 # Thursday
 
-Decided full auto.
+After discussing with Mr. Harlow and Mr. Shaeer, the team has decided to pursue hammer/autonomous mode entirely.  Our reasons in as follows: strum mode and hammer mode are fundamentally very different things, and require different hardware setups.  It would be very difficult to do both. We would not want to only be able to do strum mode. We have already done a ton of work on hammer mode and if we can use the mute pistons as a 4th row, would be able to improve it even more. We believe a self playing guitar is cool enough, and we can add features to make it slightly more interactive (midi keyboard?) if desired at a later time.
+
+Our next step is to redesign the guitar project will autonomous in mind.  We will be altering the paneling and designing a new slider that is lighter.  We will also be upgrading our motor and moving the 4th row of pistons over to our main chassis. While we are rebuilding, we can install our panels.  It is much more difficult to do this at a later time.
+
 
 # Friday
 
-Began designing new parts in solidworks, and disassembling parts of the Guitar.  Jack started the process of putting machine screw holes into the back of the Guitar.
+On Friday I began designing new parts in solidworks, and disassembling parts of the Guitar.  Jack started the process of putting machine screw holes into the back of the Guitar.  We have decided to make our slider out of bent sheet metal because it is light, easy to manufacture, and strong enough for our uses.
+
+Jacob is going to be figuring out how to position our 4 rows of pistons to maximize their utility.
