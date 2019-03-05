@@ -1,6 +1,6 @@
 # Monday
 
-I spent Monday in Solidworks.  
+I spent Monday in Solidworks.  I learned about Solidworks Sheet Metal features.  It's a pretty powerful tool!  The goal with this redesign is to make our slider much lights, our motor much stronger, add a 4th row of pistons, and remove the cubby on the bottom as we change the "front" of the project.
 
 
 # Tuesday
