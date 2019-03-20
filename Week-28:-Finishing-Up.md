@@ -10,3 +10,35 @@ The second problem was that the lead screw was too long.  After I had attached t
 
 Our parts for the chassis were going to be made by Mr. Shelton that afternoon, to be ready by Tuesday.
 
+# Tuesday
+
+The first thing I did on Tuesday was to grab our newly-routed parts from the machine shop and bring them to the Juicedome to debur them.  After taking off the extra-large burs, I tossed them into the tumbler.  The tumbler can be turned on by pressing the green button.  I threw all of the parts in together, which turned out to be a mistake as they stuck together causing some faces to not be evenly tumbled.  
+
+While those were tumbling, I began to zip-tie the wires in the project.  I secured the power wires together, as well as the 5v lines going towards the amp and synth.  Unfortunately, I discovered that the new ODrive has slightly larger wires than the last one, which meant that our old cable wouldn't work.  With the help of Jack, we soldered on new female connectors to fit the new motor.  
+
+The Guitar wasn't perfectly lined up with the linear slider.  The end has a piece coming up in a U shape for the top of the Guitar to rest in.  However, the guitar was about a quarter inch off center.  This would be problematic with our pistons.  To fix it, we made the holes under the Guitar larger.  Then using washer, we were able to get the Guitar a bit closer.  We may have to make further changes once the pistons are installed.
+
+During 3rd, I worked with Mr. Harlow to prepare to bend the parts for the chassis.  I marked the parts with sharpie, then scratched them with a caliper locked to the correct distance.  Then we headed to the machine shop to get the bender set up.
+
+Three aspects affect a bend:
+* Maximum depth of punch changes the angle of the bend
+* Insertion distance affects where the bend occurs
+* Insertion angle should be perpendicular to the punch or else the bend won't be parallel to the edge of the part
+
+For each of the 3 parts, we have 5 complete parts and 2 blanks.  These will help us calibrate the machine (we only need 2, 2, 1 of each bent part--plenty extra).
+
+I've learned how to adjust the plate bender, and will try to get everything bent tomorrow after we return from the Montecito Bank and Trust data center.
+
+# Wednesday
+
+Trip to Montecito Bank and Trust
+
+# Thursday
+
+
+
+# Friday
+
+Done? Working? I sure do hope so...
+
+
