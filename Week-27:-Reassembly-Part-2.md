@@ -24,17 +24,28 @@ Our parts are in the queue for the router, and should be done by Friday.
 
 # Thursday
 
-Reattach top, wiring for audio and other small 5v systems
+During 2nd, I got all of our audio equipment in order.  Just a reminder, here's the setup:
 
-Wiring
+```
+GUITAR  ─> COMPRESSOR ─┐
+                       ├─> 4 CHANNEL MIXER ─> AMP
+ARDUINO ─> MIDI SYNTH ─┘ 
+```
+
+The amp and MIDI synth both take 5 volts.  The amp was already set up and working.  The MIDI synth was easy to setup.  I just ran a new 5v line from the fuse box to another one of our micro USB adapters (we use one to power the Pi too).
+
+Next, the mixer took 12v.  It was a similar deal, running a line up from the fuse box.  The difference though, was in the plug.  The mixer had a smaller DC plug than usual, so I had to find one and solder in the power wires.  It seemed to work.
+
+Lastly, the compressor.  The compressor ran off of 9 volts.  We did not want to risk using 5 or 12 volts, and decided to just use the included power supply, seeing as we had the extra slot in our power strip.
+
+During 6th, after getting all of the power cables in place for the audio equipment, I had Jack help me reattach the top of the project.  I put some velcro on the hardware, and got most of the wiring between them in place.  We are putting all of the audio equipment above the compressor so it will be easily accessible.  
 
 # Friday
 
-Audio wiring and power
+During 1st, I finished with the audio wiring, and we decided to power the project on to make sure it (the audio equipment) was all working.  Turns out, I had wired the 9v power for the mixer backwards, and we burned up a few 1A fuses fixing it.  After all the equipment was on with LEDs shining, we have the Guitar a strum--no luck.
 
-Turn on--guitar not making noise
+We tried bypassing the mixer, then the compressor.  We tested the amp, and switched out audio cables before finally concluding that the problem was in the Guitar.  Luckily, we can now easily remove it.  With the guitar removed, we hit it a few times and it started working again--loose connection...
 
-Resoldered Guitar
+During 3rd, Jack and I opened up the Guitar and decided to strip out all of the unnecessary wires.  That meant no more volume or tone potentiometers, or capacitors, or switches.  In the end we simply soldered together the grounds from the pickups with the ground of the audio jack, then soldered together the positives from the pickups to the signal on the audio jack.  That was all there was to it.  I think that the guitar actually sounds better now that all of the unnecessary components are out of the circuit.
 
-Cleanup during 6th
-
+I spent 6th period cleaning up our work area, as things had gotten pretty messy.
