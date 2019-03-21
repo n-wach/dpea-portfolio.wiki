@@ -31,7 +31,11 @@ I've learned how to adjust the plate bender, and will try to get everything bent
 
 # Wednesday
 
-Trip to Montecito Bank and Trust
+In the morning, we took a trip to Montecito Bank and Trust to look at their Data Center.  
+
+We got back at the start of 3rd.  I spent the next hour bending the aluminum parts that were routed the other day.  It is very difficult to get all the different things lined up.  I had particular difficulty getting the 90* angle down, as the angles of parts varied greatly.  Even just having holes near the bend changed the angle.  
+
+Nevertheless, I got a few parts bent well enough.  I might want to try to bend them a little more by hand, but they'll work.  After choosing the best parts, I added nut-inserts.  This requires using a pneumatic tool and a similar two-part casing as a rivet.  The insert screws onto the threaded end of the tool, then the tool screws the insert into the other part.  This causes the insert to become thicker and become lodged in the hole.  I had one mishap making the part, when I didn't have the insert fully lodged into the aluminum when I pressed the trigger.  This caused it to not tighten all the way, and not be flush with the face of the part.  I had to track down a drill to remove the insert.  Luckily, I finished assembling the three parts before the end of 3rd.  When I screwed the part into the slider, it looked like some of the metric holes into the linear bearings weren't going to line up.  We'll see if this is going to be a problem tomorrow--the sliders can be loosened and adjusted.
 
 # Thursday
 
