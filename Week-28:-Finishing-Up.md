@@ -39,7 +39,11 @@ Nevertheless, I got a few parts bent well enough.  I might want to try to bend t
 
 # Thursday
 
+At the start of 2nd, I realized that the 12 holes drilled into the bottom of the chassis were clearance holes for M4 screws, which matched the Solidworks model for the linear bearings.  However, it turns out that the holes in the linear bearings were M5.  I went to a drill press and made the holes bigger.  Next, I tried screwing everything together.  Unfortunately, the two axles weren't lining up--It slid alright when all the screws were loose, but it locked up as things were tightened.  Mr. Gibson helped me figure out the problem.  The problem was that the lead screw nut block was too large.  It pushed against one side, and also lifted up both sides.  I was able to mill down the problematic sides during seminar.
 
+During 6th, I reconstructed the slider with the modified parts, and it slid much better than before.  I also laser cut our new piston holder out of cardboard for sizing, before giving a drawing and the polycarbonate to Mr. Shelton.  I don't think it will be cut by tomorrow, which means no guitar until after Spring Break...
+
+I also began to organize our tubing, and found enough washers to account for the height disparity of the piston plate in real life and the solidworks model--0.4" of washers.  I will probably machine spacers tomorrow because I won't have anything else to do until the piston plate is made.
 
 # Friday
 
