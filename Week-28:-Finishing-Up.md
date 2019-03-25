@@ -47,6 +47,18 @@ I also began to organize our tubing, and found enough washers to account for the
 
 # Friday
 
-Done? Working? I sure do hope so...
+Our piston plate was still in the router queue behind all of the Ball-Wall parts that had to be made by the end of school on Friday.  For this reason, we were unable to make any progress on the hardware side of things.  We did however begin testing the electrical and audio components.  To test these, I wanted to run the Conductor on the Pi, emulating the Arduino for the Guitar, while forwarding MIDI to the Synth via the Arduino.  When I first turned on the machine, and ran Conductor.py, the motor slammed itself into the stops before cutting off power and required a reboot of the ODrive board.  Consulting with Blake and Mr. Harlow did not help, and we are unsure why the motor kills itself if the Current Limit is above 25.  The temporary fix was to lower the current limit.  Even at 10, it was still moving faster than the old motor.  
+
+Next, I tried forwarding the MIDI messages.  I gave the Guitar's Arduino a new function: `send` that takes a `mido.messages.Message`, just as the standard `mido.io.BasicOutput.send` does.  This `send` function takes the message, calls `bytes()`, then passes it to the Arduino's `forward_midi` Callable.  However, it didn't seem to work.  I began troubleshooting with print statements, and everything seemed to be working.  The MIDI Synth was on, the Arduino had established connection and `forward_midi` was returning successfully.  I checked the Arduino code, and the MIDI synth was plugged into port 23 as defined in the code... 
+
+Then, I looked at the actual MIDI cable, and realized that the ground and data lines were switched!  After fixing this and removing my debug prints, we the Synth was working!  
+
+I then began playing our songs as if we had 4 rows of pistons.  We are sort of disappointed by the lack of motor movements, but also impressed by its ability to play songs without pausing.  I am tempted to incentivise it to move as long as it won't delay the song.  During this, I was paying attention to the motor and adjusting its PID variables (pos gain, etc.) to make it move quickly without overshooting.  I realized that the motor mount was coming loose from the back plate.  I took it apart, and Jack used some loctite to make sure it would stay in.  
+
+Over spring break, I might work on the guitar code to make it more focused on the hammer-mode-only philosophy.  I will also work to more elegantly incorporate the MIDI synth into the Conductor code.
+
+
+
+
 
 
