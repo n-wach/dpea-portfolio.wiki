@@ -51,3 +51,5 @@
 **[Week 27: Reassembly Part 2](https://github.com/n-wach/Portfolio/wiki/Week-27:-Reassembly-Part-2)**
 
 **[Week 28: Finishing Up](https://github.com/n-wach/Portfolio/wiki/Week-28:-Finishing-Up)**
+
+**[Week 29: Syncing the Synth](https://github.com/n-wach/Portfolio/wiki/Week-29:-Syncing-the-Synth)**
