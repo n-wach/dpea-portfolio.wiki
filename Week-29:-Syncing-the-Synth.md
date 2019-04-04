@@ -1,4 +1,76 @@
 # Monday
 
-Today I played around with some of the code I wrote over the break.
+I played around with some of the code I wrote over the break.
+
+# Tuesday
+
+I wanted to improve the speed of communication between the Raspberry Pi and Arduino.  However, my attempts to increase the baud rate failed.  Anything above 9600 causes the first byte read of a received packet on the Pi to be `0xff` (or rarely `0xfe`).  After this one strange byte, everything else sends correctly.  To diagnose this issue, I decided to attach an oscilloscope to the TX and RX between the devices.  However, when I went to connect the ground of the oscilloscope to the ground of the project, there were a lot of sparks.
+
+This didn't make any sense.  The project grounds are all connected, and they should be connected to AC ground by the power supplies.  I asked Mr. Harlow, and he was equally perplexed.  We got a multimeter and began measuring things.
+
+# Wednesday
+
+On Wednesday, I was finally able to use an oscilloscope and logic analyzer to investigate the high baud rate issues.
+
+After increasing the baud rate to 115200 (a 12x increase in speed), the round trip of a `Callable` call is always around 1.5ms instead of 15-20ms.  This is significant, and resulted in a very noticeable decrease to latency in MIDI playing.
+
+I re-profiled my program after this source of latency was removed.  I was happy to see that the program was sleeping for the vast majority of every song I threw at it.  Unfortunately, this improvement exposed a few errors in my playing methodology.  First, the background MIDI timing ignored the time spent otherwise processing the current node (moving the motor and firing pistons).  MIDI playback is handled by the MidiDevice class:
+
+```
+MidiDevice
+  __init__(self, device):
+    device: Instance of Arduino or mido.ports.Output
+  send(self, msg):
+    send a single mido.messages.Message
+  send_multiple(self, msgs):
+    send a list of mido.message.Messages
+    if the device is an Arduino, we send the data in batches of maximum package size to decrease packet counts/latency
+  send_timed(self, msgs):
+    send a list of mido.message.Messages, respecting their time value
+  reset(self):
+    send reset commands to midi device
+```
+
+The implementation of `send_timed` was key:
+
+```python
+def send_timed(self, msgs, checker=None):
+    """
+    Send msgs respecting their timing info
+    :param msgs: list of mido.Message to send
+    :param checker: optional function to call with every message
+    :return:
+    """
+    start = time()
+    position = 0
+    buffer = []
+
+     for msg in msgs:
+        if checker:
+           if not checker():
+               return
+        position += msg.time
+        delay = max(0, (start + position) - time())
+
+        if delay > 0.01:
+            self.send_multiple(buffer)
+            buffer = []
+        
+        sleep(delay)
+
+        if not isinstance(msg, mido.MetaMessage):
+            buffer.append(msg)
+
+    if len(buffer) > 0:
+        self.send_multiple(buffer)
+```
+
+This method keeps track of how far behind playback time is from realtime, and tries to catch up, but also sends messages in batches to utilize `send_multiple` and reduce latency.  Unfortunately, this fails across multiple calls to send_timed where there are significant external delays.  The solution is to allow for a certain "starting position" for the function to catch up to.  This was easy to add.  Instead of setting `position = 0`, I add an optional param `starting_position=0` and set `position = -starting_position`.
+
+In the main play_song loop, I keep track of the last time `send_timed` was called, and set `starting_position` to the time since then in subsequent calls.  This helped when the motor moved around and played notes. 
+
+However, the way my frames and nodes are generated, they remove midi messages from the merged track.  This means that, over time, the midi playback can get ahead for a few nodes, as now works around time spent playing notes on the Guitar (although they are still framed, so at worst all midi messages would be sent instantly before waiting for the next frame).
+The solution was another simple one--keep track of the frame message duration, and subtract that to the starting_position (because those notes are actually being played, we are moving forward in the midi file).
+
+Playback was sounding better than ever.  There was no latency and pistons were in sync.  There was however, one problem: a high pitched whine.  We had encountered this issue before the project rebuild, but solved it by grounding the amp power supply to the motor housing.  However, all of our electronics share a common ground
 
