@@ -1,20 +1,6 @@
 # Monday
 
-I played around with some of the code I wrote over the break.
-
-# Tuesday
-
-I wanted to improve the speed of communication between the Raspberry Pi and Arduino.  However, my attempts to increase the baud rate failed.  Anything above 9600 causes the first byte read of a received packet on the Pi to be `0xff` (or rarely `0xfe`).  After this one strange byte, everything else sends correctly.  To diagnose this issue, I decided to attach an oscilloscope to the TX and RX between the devices.  However, when I went to connect the ground of the oscilloscope to the ground of the project, there were a lot of sparks.
-
-This didn't make any sense.  The project grounds are all connected, and they should be connected to AC ground by the power supplies.  I asked Mr. Harlow, and he was equally perplexed.  We got a multimeter and began measuring things.
-
-# Wednesday
-
-On Wednesday, I was finally able to use an oscilloscope and logic analyzer to investigate the high baud rate issues.
-
-After increasing the baud rate to 115200 (a 12x increase in speed), the round trip of a `Callable` call is always around 1.5ms instead of 15-20ms.  This is significant, and resulted in a very noticeable decrease to latency in MIDI playing.
-
-I re-profiled my program after this source of latency was removed.  I was happy to see that the program was sleeping for the vast majority of every song I threw at it.  Unfortunately, this improvement exposed a few errors in my playing methodology.  First, the background MIDI timing ignored the time spent otherwise processing the current node (moving the motor and firing pistons).  MIDI playback is handled by the MidiDevice class:
+I played around with some of the code I wrote over the break.  I played lots of songs on the Midi Synth.  They sound very good, and have correct timing.  MIDI playback is handled by the MidiDevice class:
 
 ```
 MidiDevice
@@ -31,7 +17,23 @@ MidiDevice
     send reset commands to midi device
 ```
 
-The implementation of `send_timed` was key:
+Basically, I can go through a mido midi file's merged track, read in tempo changes and update every message's `time` attribute to be it's duration in seconds.  Then I can pass all of these messages to `send_timed`.
+
+# Tuesday
+
+I wanted to improve the speed of communication between the Raspberry Pi and Arduino.  However, my attempts to increase the baud rate failed.  Anything above 9600 causes the first byte read of a received packet on the Pi to be `0xff` (or rarely `0xfe`).  After this one strange byte, everything else sends correctly.  To diagnose this issue, I decided to attach an oscilloscope to the TX and RX between the devices.  However, when I went to connect the ground of the oscilloscope to the ground of the project, there were a lot of sparks.
+
+This didn't make any sense.  The project grounds are all connected, and they should be connected to AC ground by the power supplies.  I asked Mr. Harlow, and he was equally perplexed.  We got a multimeter and began measuring things.
+
+# Wednesday
+
+On Wednesday, I was finally able to use an oscilloscope and logic analyzer to investigate the high baud rate issues.  The data looked perfect travelling across the lines, so I wasn't sure why pyserial was reading incorrect values.  After investigating some more, I saw that the strange byte was seemingly simply added to the beginning of the return packets--everything afterwards was read correctly.  To fix the problem (although it is hopefully only a temporary fix) I discard the first byte if it isn't the expected value.
+
+After increasing the baud rate to 115200 (a 12x increase in speed), the round trip of a `Callable` call is always around 1.5ms instead of 15-20ms.  This is significant, and resulted in a very noticeable decrease to latency in MIDI playing.
+
+I re-profiled my program after this source of latency was removed.  I was happy to see that the program was sleeping for the vast majority of every song I threw at it.  Unfortunately, this improvement exposed a few errors in my playing methodology.  First, the background MIDI timing ignored the time spent otherwise processing the current node (moving the motor and firing pistons).  
+
+The implementation of `send_timed` is key to understanding this problem:
 
 ```python
 def send_timed(self, msgs, checker=None):
@@ -72,5 +74,9 @@ In the main play_song loop, I keep track of the last time `send_timed` was calle
 However, the way my frames and nodes are generated, they remove midi messages from the merged track.  This means that, over time, the midi playback can get ahead for a few nodes, as now works around time spent playing notes on the Guitar (although they are still framed, so at worst all midi messages would be sent instantly before waiting for the next frame).
 The solution was another simple one--keep track of the frame message duration, and subtract that to the starting_position (because those notes are actually being played, we are moving forward in the midi file).
 
-Playback was sounding better than ever.  There was no latency and pistons were in sync.  There was however, one problem: a high pitched whine.  We had encountered this issue before the project rebuild, but solved it by grounding the amp power supply to the motor housing.  However, all of our electronics share a common ground
+Playback was sounding better than ever.  There was no latency and pistons were in sync.  There was however, one problem: a high pitched whine.  We had encountered this issue before the project rebuild, but solved it by grounding the amp power supply to the motor housing.  However, all of our electronics share a common ground, and using a spare wire to connect parts of the project to ground did not alleviate the whine.  I eventually isolated the source of the whine to the audio cable passing near the motor's power cabled.  
+
+Ultimately, I ended up putting various capacitors across the +/- of the audio cable.  I know that capacitors in parallel can act as a low pass filter for an oscillating frequency.  A 0.1uF seemed to do the trick, so I soldered it onto the audio jack of the Guitar.  Now, the whine goes away when the Guitar is plugged in!
+
+
 
