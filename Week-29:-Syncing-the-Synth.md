@@ -23,7 +23,7 @@ Basically, I can go through a mido midi file's merged track, read in tempo chang
 
 I wanted to improve the speed of communication between the Raspberry Pi and Arduino.  However, my attempts to increase the baud rate failed.  Anything above 9600 causes the first byte read of a received packet on the Pi to be `0xff` (or rarely `0xfe`).  After this one strange byte, everything else sends correctly.  To diagnose this issue, I decided to attach an oscilloscope to the TX and RX between the devices.  However, when I went to connect the ground of the oscilloscope to the ground of the project, there were a lot of sparks.
 
-This didn't make any sense.  The project grounds are all connected, and they should be connected to AC ground by the power supplies.  I asked Mr. Harlow, and he was equally perplexed.  We got a multimeter and began measuring things.
+This didn't make any sense.  The project grounds are all connected, and they should be connected to AC ground by the power supplies.  I asked Mr. Harlow, and he was equally perplexed.  We got a multimeter and began measuring things.  For some reason, the output of the 24v supply was at an equal voltage to AC ground, but the power supply's ground was 24v above AC ground--opposite to what would be expected.  After an hour or so of testing, we resolved to test a new power supply.  The new one worked as expected--ground was equal to ground.  I replaced the one in the project with the new one, and will finally use oscilloscope tomorrow.
 
 # Wednesday
 
