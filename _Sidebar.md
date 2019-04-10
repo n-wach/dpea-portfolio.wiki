@@ -53,3 +53,5 @@
 **[Week 28: Finishing Up](https://github.com/n-wach/Portfolio/wiki/Week-28:-Finishing-Up)**
 
 **[Week 29: Syncing the Synth](https://github.com/n-wach/Portfolio/wiki/Week-29:-Syncing-the-Synth)**
+
+**[Week 30: Finally](https://github.com/n-wach/Portfolio/wiki/Week-30:-Finally)**
