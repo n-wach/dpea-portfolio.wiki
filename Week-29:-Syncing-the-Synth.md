@@ -78,5 +78,14 @@ Playback was sounding better than ever.  There was no latency and pistons were i
 
 Ultimately, I ended up putting various capacitors across the +/- of the audio cable.  I know that capacitors in parallel can act as a low pass filter for an oscillating frequency.  A 0.1uF seemed to do the trick, so I soldered it onto the audio jack of the Guitar.  Now, the whine goes away when the Guitar is plugged in!
 
+# Thursday
 
+When I came in on Thursday morning, the MIDI synth was flashing, signaling that its battery was low.  After turning on the project to let it charge, I realized that the USB connection was loose.  After about 30 seconds or the slightest bump, the synth stopped charging.  
 
+I opened up the synth, and checked the battery voltage.  It was around 3.7v which, according to the labeling on the battery, was near empty.  The circuit board and usb connections looked alright.  Unfortunately, the battery's maximum voltage was 4.2v, too far above 5v to safely replace with a direct DC line.  
+
+I experimented with a power supply to replace the battery, but did not try sending above 4.2v to the synth.  We figured it would be best to use a voltage regulator at 4.2v to power the synth.  I think it can fit into the hole where the battery was.  Jack will work on this tomorrow.
+
+# Friday
+
+Friday morning, I wanted to solve another problem with our MIDI synth: startup.  Unfortunately, the MIDI synth does not turn on when it receives power (from either the USB port or battery).  It only turns on after the power button is held down for approximately 3 seconds.  Initially, I 
