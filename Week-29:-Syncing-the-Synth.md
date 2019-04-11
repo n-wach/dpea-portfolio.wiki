@@ -86,15 +86,8 @@ I opened up the synth, and checked the battery voltage.  It was around 3.7v whic
 
 I experimented with a power supply to replace the battery, but did not try sending above 4.2v to the synth.  We figured it would be best to use a voltage regulator at 4.2v to power the synth.  I think it can fit into the hole where the battery was.  Jack will work on this tomorrow.
 
-Also on Thursday, I began putting our pistons into the newly manufactured piston plate.  We're close.
-
 # Friday
 
-Friday morning, I wanted to solve another problem with our MIDI synth: startup.  Unfortunately, the MIDI synth does not turn on when it receives power (from either the USB port or battery).  It only turns on after the power button is held down for approximately 3 seconds.  Initially, I thought I could simply hold down the button (or solder a wire across it), but if the button is held down, the MIDI synth does not output any audio.  
-
-The solution, using some of my knowledge from the timing chips in my 8-bit computer at home, was to use a 555 timer to send a 3 second pulse to the power button.  I first created the circuit on a breadboard.  It consists of a monostable 555, with a C=10uF and R=330K.  This creates a pulse when the trigger pin goes high.  This pulse lasts for 3 seconds, or until the trigger pin goes low, whichever happens last.  This means that the trigger pin needs to be low (less than 1.66v) before 3 seconds, and never turn on again.  I decided I would use a capacitor to connect the trigger pin to the 5v line.  
-
-My initial design on a breadboard, worked perfectly.  The only hitch, is that power needs to be off for around 5 seconds for the trigger capacitor to drain.  I began soldering it together during 3rd, and decided to include Jack's voltage regulator on the board.  I finished by the end of 3rd, but the voltage regulator didn't seem to be working.  During 6th, I replaced it with a new one, and packaged everything up.  Worked great.
+On Friday, I began putting our pistons into the newly manufactured piston plate.  We're close.
 
 The piston plate turned out to be a little too close to the fretboard, but Jacob fixed the spacing by adding 3 washers to each screw.  I think we will have everything up and running early next week.
-
