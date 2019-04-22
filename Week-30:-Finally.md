@@ -26,7 +26,16 @@ Next, I turned to Kivy and the scenes.  There was a lot to clean up.  Mostly, it
 
 By the end of the day, I had reduced main.py from 1800 to 300 lines, created a new file, designer.py with around 200 lines, modified ramp.py to around 250 lines, and shrunk the main.kv file from 1500 to 800.  Of course, there were still several bugs, and I did not get the project working again before the end of the day, but it's close.  Should be done on Thursday. 
 
+# Thursday
 
+Finished Magnetic Trees
 
+Guitar velocity AGC
+
+# Friday
+
+A few mods to Magnetic Trees
+
+Project basically done!
 
 
