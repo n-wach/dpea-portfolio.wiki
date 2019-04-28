@@ -28,14 +28,11 @@ By the end of the day, I had reduced main.py from 1800 to 300 lines, created a n
 
 # Thursday
 
-Finished Magnetic Trees
+On Thursday, I worked with Leo to finish off the Magnetic Trees project.  Most of it was cleanup, with a few bug-fixes here and there.  The project was back to normal before the end of the period.
 
-Guitar velocity AGC
+During seminar, I worked on the Guitar.  One problem we encountered was that different midi files need to be played back at different volumes.  Of course, we don't want to have to manually adjust the volume of the synth for each song--that would be impossible.  Instead, I decided to re-map the velocities of the notes in the midi file to a predetermined range: from 0-127 to 100-127.  Unfortunately, this requires a pass through the midi messages before their time attribute is converted into seconds (I now adjust the velocity in this loop).  Adding this adjustment, slowed down the songs, but only be a few percent.  It worked too, so it's going to stay.
 
 # Friday
 
-A few mods to Magnetic Trees
-
-Project basically done!
-
+When nobody is using the Magnetic Trees project, it switched to a screen that switched the trees between all-on and all-off.  However, the amount of power used by this is greater than the rate at which the batteries can charge.  After 6 hours or so, the project runs out of power and has to shut down.  We decided to change this standby-animation so that it used less power.  We made it so that 5 times a second, a random tree goes to full power, then fades down to 0 over a few seconds.  This creates a neat affect, but also typically only has a few trees on at any given time.  This reduced our power consumption to acceptable levels.  With this change, the project was basically done.  Leo is going to add a few more details, such as a screen explaining electromagnetism, but that's about it.
 
