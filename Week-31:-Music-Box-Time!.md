@@ -22,28 +22,24 @@ To clean things up, I created a Channel struct, which simply has color_on and co
 
 I then modified Track to take an index of the Channel[], and updated the code to use the LED colors from the Track's Channel.
 
-I then updated the Callables to be able to set a Channel, and update a Channel's hue.
+I then updated the Callables to be able to set a Channel and update a Channel's hue.
 
 # Thursday
 
 On Thursday, the Guitar was given approval by Mr. Shaeer to begin paneling and make a cover.  We're going to try to find some people in Advanced Manufacturing that can help us panel.  We think we can figure out the cover ourselves, though.  
 
-Possible cover designs
+Our cover is probably going to be a rectangle.  The faces will be acrylic, but the bars are going to have to be either 80-20 or some machined delrin or aluminum.  It'll be a lot of work either way, and might disrupt the visibility of the mechanisms.  
 
-Sound-proofing attempt
+The reason why we want to add a cover is to reduce the sound of the pistons and solenoids.  To test this, I grabbed a bunch of sound-proof paneling and tried covering parts of the Guitar.  It didn't have much of an effect.  Hopefully actually paneling it would, but for now we're going to hold off on the cover and focus on other things.
 
 # Friday
 
-Getting music box UI to Pi
+Jack's Music Box UI was ready for the Pi.  So I spend Friday Morning getting it running, and connected to the Arduino. 
 
-Connecting UI to Arduino
+This wasn't too difficult, but I had some troubles establishing a connection between the Arduino and the Pi.  I could easily connect from the command line, but when the UI started calling "set_track", the connection would break down until the Arduino was restarted.  After a bunch of testing, pulling out an oscilloscope and logic analyser, I realized the problem.  I only had 3 tracks in the Arduino's Track[], but the UI was setting all 12 tracks.  This meant that the Arduino was editing random memory, causing the problems.  I add the remaining Tracks, and the connection began working again.
 
-Debugging connection (index-out-of-bounds)
+During 6th, I began working on the electronic panels for the Music Box.  Unfortunately, the holes were wrong size.  They were 6-32 Clearance Holes, when they should have been smaller 6-32 holes for a 6-32 tap.  I ultimately ended up requesting  new ones be laser cut.  Hopefully I can find uses for the bad ones and avoid wasting acrylic.  
 
-Finished integration
+After figuring out the electronic panel dealio, I cut and stripped the power cord for the Music Box's power strip.
 
-During 6th began working on electronic panel but holes were wrong size
-
-Cut and stripped power strip
-
-Soldered MIDI Output Jack to Arduino
+I also soldered a newly-delivered MIDI Output Jack for the Arduino.  Now we don't have to steal the one from the Guitar.
