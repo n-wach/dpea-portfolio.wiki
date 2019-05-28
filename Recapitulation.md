@@ -12,44 +12,122 @@ RS-485 is widely used in industry for long-distance, high frequency communicatio
 
 The academy already used RS-485 to communicate between Arduinos using their Arduino Multi-Interface Boards (AMIBs) in the Carousel of Physics, and a board for a Raspberry Pi (RPi MIB) had been created to connect one of the Raspberry Pi's UART ports to a RS-485 port.  I was tasked with creating a system that would communicate across RS-485 and connect Arduinos to a Raspberry Pi.  The resulting system treats the Raspberry Pi and the Master, and the Arduinos as its Slaves.  Slaves cannot talk unless they've been talked to, in which case they respond with data, with no data, or with a command repeat request.
 
-## SerialSlave
+## Original SerialSlave
 
 For the low level Arduino implementation, I mostly reused the code from the Carousel of Physics.  This code listened on the RS-485 Port for incoming packets.  Each Arduino had its own Address, and ignored messages unless they were sent to its Address.  
 
-Packet structure:
-
-
-Master to Slave Command:
+Everything starts with a Master to Slave Command Packet:
 
 |1 byte|1 byte|1 byte       | 1 byte | 1 byte     |data length bytes|1 byte  |
 |------|------|-------------|--------|------------|-----------------|--------|
 |0xAA  |0x55  |slave address|command |data length |data             |checksum|
 
-Slave to Master with Data:
+The slave can respond with either a Slave to Master with Data Packet:
 
 |1 byte|1 byte|1 byte     |data length bytes|1 byte  |
 |------|------|-----------|-----------------|--------|
 | 0xAC | 0xAC |data length|data             |checksum|
 
-Slave to Master No Data:
+or a Slave to Master No Data Packet:
 
 |1 byte|1 byte|
 |------|------|
 |0xA9  |0xA9  |
 
-Slave to Master Resend Request:
+If some part of the transmission fails (such as an invalid checksum), the slave may send a Slave to Master Resend Request:
 
 |1 byte|1 byte|
 |------|------|
 |0xA9  |0xA9  |
+
+
+## Modified SerialSlave
+
+The old method of adding "commands" to your Arduino was modifying a switch statement in `processCommandFromMaster(byte commandByteFromMaster, byte dataLengthFromMaster, byte dataArrayFromMaster[])`.  Each case had to call either `respondToCommandSendingNoData()` or `respondToCommandSendingWithData(byte dataLength, byte data[])`.  This was a poor system that required users to dig deep into the low level communication library.
+
+### Callables
+
+The first improvement was the addition of the `Callable`:
+
+```C
+typedef void Func(byte dataLength, byte dataArray[]);
+typedef struct callable {
+  const char * shortName;
+  Func * call;
+} Callable;
+```
+
+`SerialSlave` requires two arrays of `Callables`.  One is stored internally as `internalCallables`.  The other is specified externally by the user as `callables`.  These are effectively concatenated into one array.  
+
+`processCommandFromMaster` was changed so that the command byte specified which `Callable` to call with the data from master.  
+
+Here is the current list of internal `Callables`:
+
+```C
+Callable internalCallables[] = {
+  {"num_calls", numberOfCallables}, //returns number of callables
+  {"get_nth_call", getNthCallable}, //returns shortName of nth callable
+  {"echo", echo}, //for testing; sends back received data
+  {"pin_mode", _pinMode},
+  {"digital_write", _digitalWrite},
+  {"digital_read", _digitalRead},
+  {"analog_read", _analogRead},
+  {"analog_write", _analogWrite},
+};
+```
+
+### Returns
+
+The next improvement was to simplify the act of returning data to the master.  I created a series of `returns(...)` commands.  These set a global `boolean returnWithData` to `true`, then set the global `byte[] returnData` and `byte returnLength`.  Only functions that want to return data call `returns(...)`.  After calling the `Callable`, `processCommandFromMaster` checks `returnWithData`.  If `true`, it responds with `returnData`.  
+
+I added several `returns(...)` functions:
+```C
+void returns(const char* string); //returns("hello");
+void returns(byte v); //returns(1);
+void returns(byte dataLength, data *dataArray); //returns(dataLength, data); as in echo
+```
+
+A `Callable` can now easily respond to the master if desired.
+
+For example, to create a `Callable` that multiplies a number by 3 and returns it:
+
+```
+Callable callables[] = {
+  {"my_func", myFunc}
+}
+
+byte numberOfExternalCallables = sizeof(callables) / sizeof(Callable); //required
+
+void myFunc(byte dataLength, byte *data) {
+  byte i = data[0];
+  returns(i * 3);
+}
+```
 
 ## SerialMaster
 
-## Library
+I created a python module capable to be able to work with the Arduinos on a Raspberry Pi.  At the heart of the module is the `SerialMaster` class.  This is basically a wrapper to a `pyserial.Serial` object listening to `/dev/ttyS0`.  
 
-### How it works
+`SerialMaster` provides `send_command_to_slave(slave_address, command, command_data)`.  This sends a command packet to `slave_address` with the specified `command` and `command_data`.  This function waits for a response packet from the slave.  If it receives one with data, that data is returned.  If it receives no response, or a resend request, it resends the command (up to 3 times before returning `-1`).
 
-### Examples
+The next layer of abstraction is the `Callable` class.  This class remembers an address and a command byte.  It has a `call` function which takes data and a `format_out`.  This formats `data` into a list for `send_command_to_slave`, and formats the response data into a string, list, or single byte.
+
+The final layer of abstraction is the `Arduino` class.  This class is constructed with a reference to a `SerialMaster` and an address.  When it is initialized, it utilizes the `internalCallables` `num_callables` and `get_nth_callable` to give itself new attributes corresponding to the `shortName` of each `Callable`, and tied to a `Callable.call` with the correct `command`.
+
+This is super powerful.  To use the `Callable` that multiplies numbers by 3, all you would have to write is:
+
+```python3
+from SerialMaster import SerialMaster, Arduino 
+
+address = 12
+my_arduino = Arduino(SerialMaster(), address)
+
+print(my_arduino.my_func(13)) # prints 39
+```
+
+If you have multiple Arduino objects, you should pass the same `SerialMaster` to all of them.
+
+The library and hardware comfortably supports baud rates up to 115200, and has been used in several projects since the beginning of the year including the Guitar, Music Box, and Gumball Machine.
 
 ***
 
