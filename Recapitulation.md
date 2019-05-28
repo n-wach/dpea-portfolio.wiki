@@ -106,6 +106,8 @@ void myFunc(byte dataLength, byte *data) {
 
 ## SerialMaster
 
+**Remember: Before using the serial port on the Raspberry Pi, you must prevent raspbian from using it.  Run `sudo raspi-config`, go to `advanced options -> serial`, disable it, and reboot.**
+
 I created a python module capable to be able to work with the Arduinos on a Raspberry Pi.  At the heart of the module is the `SerialMaster` class.  This is basically a wrapper to a `pyserial.Serial` object listening to `/dev/ttyS0`.  
 
 `SerialMaster` provides `send_command_to_slave(slave_address, command, command_data)`.  This sends a command packet to `slave_address` with the specified `command` and `command_data`.  This function waits for a response packet from the slave.  If it receives one with data, that data is returned.  If it receives no response, or a resend request, it resends the command (up to 3 times before returning `-1`).
@@ -127,7 +129,7 @@ print(my_arduino.my_func(13)) # prints 39
 
 If you have multiple Arduino objects, you should pass the same `SerialMaster` to all of them.
 
-The library and hardware comfortably supports baud rates up to 115200, and has been used in several projects since the beginning of the year including the Guitar, Music Box, and Gumball Machine.
+The library and hardware comfortably supports baud rates up to 115200, and has been used in several projects since the beginning of the year including the Air Guitar, Digital Music Box, and Gumball Machine.
 
 ***
 
