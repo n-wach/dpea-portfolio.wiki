@@ -215,13 +215,21 @@ Lastly, we ended up replacing the truss-rod.  In an attempt to adjust the angle 
 
 To prevent little people from hurting themselves or (more importantly) the Guitar, we built and installed a covering over the things that moved.  We also designed a cover for the strings, but did not have time to bend and install it.
 
-The cover also reduced the 
+The cover also reduced the noise of the pistons.
 
 ## Software
 
-### Overview
+From a software standpoint, the Guitar was an extremely complicated project.
 
 ### Arduino
+
+The Arduino used the RS-485 communication library.  It had 3 callables:
+
+`set_pistons` takes 3 bytes (24 bits).  Each bit corresponded to a piston which was mapped to a pin.  Calling set pistons performed 24 digital writes to set the pistons to the correct state.
+
+`forward_midi` simply forwarded all of the `data` to the midi serial port, which was connected to the synthesizer.
+
+`reset_midi` sends `all_off` midi messages to the midi serial port.
 
 ### hardware.py
 
