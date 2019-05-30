@@ -149,29 +149,73 @@ For more (mostly up-to-date) information, see [Week 03: RS485](https://github.co
 
 I worked on the Air Guitar with Jack Pearson and Jacob Dorny.
 
-The project underwent a profound transformation through the year.  Here is a general outline of the changes we made to the Guitar.  The current state of the Guitar, at least in regards to changes made by my team, will be described below.
+The project underwent a profound transformation through the year.  The original vision was to have pistons make chords, and then signal a user when to strum.  This was abandoned for a few reasons, leading to the current autonomous, self-playing guitar.
 
-* Initial Mechanical Changes
+1. Electric Guitar pickups don't require strumming to produce sound--the vibrations in a string from simply being hit by a piston produces noise.  This meant that we would need a way to mute the strings as we switched chords.
 
-* Capable of playing basic MIDI files
+2. Typically Electric Guitar players only strum some of the 6 strings.  This would be hard to communicate to the user.  Furthermore, the strings would need to be adjacent, which drastically reduced the amount of chords we could produce.
 
-* Capable of simplifying complex MIDI files
+3. Strumming was mechanically impossible to pair with autonomous mode, which we had spent a lot of time working on.  To do both, we would need a way of removing the sorbothane insert at the end of the Guitar.
 
-* 
+The current state of the Guitar, at least in regards to changes made by my team, will be described below.
 
 ## Hardware
 
-### ODrive
+### Motor
+
+A smaller 3-phase motor was installed at the beginning of the year to replace a stepper motor, which was eventually upgraded to a larger 3-phase motor.  The motor is controlled by an ODrive and can move the carriage very quickly with high precision.
 
 ### Pneumatics
 
+We rewired all the pistons at the start of the year.  We added an additional 4 pistons via some 24v relays in an effort to be able to mute each string individually.  These mute pistons were first positioned near the middle of the strings.  However, the height of the strings varied too greatly based on which fret was being pushed, causing the mute pistons to be ineffective.  
+
+We next tried installing the pistons at the end of the strings, where the string heights would not vary. This involved replacing the screws for the string bridge, and tapping holes into them so we could attach a structure to the top. The new piston position was more successful, but it was very difficult to make the pistons the right height such that they would not make any vibration when they pushed down on the string or lift up, but also prevent significant vibration from strumming.  
+
+When we decided to embrace autonomous mode and abandon strumming, around [Week 24](https://github.com/n-wach/Portfolio/wiki/Week-24:-Committing-to-Full-Autonomous), we worked to move the 6 pistons used for muting to the carriage.  This would give us 4 rows of pistons, capable of playing 4 frets.  This made a **huge** difference in our ability to play songs.
+
+The pistons can be easily bent when used incorrectly, such as when missing a string.  Their compressor also fills with water after a month, which can cause condensation and water damage to the inside of the pistons.
+
+Piston tubing was organized using tube holders I 3d-printed out of TPU at home.
+
+We experimented with piston and solenoid noise, and learned that adding long tubes to the exhaust was the best way to reduce noise.
+
 ### Linear Slider
+
+The linear slider was redesigned when we transitioned to full-auto.  The redesign made the carriage significantly less heavy, allowed us to use a bigger motor, was more sturdy, and had piston holes for all 24 pistons.  The angle of the slider was adjusted by inserting a piece of aluminum before tightening the screws.  This makes the track parallel to the neck of the guitar, without having to machine a new angled block.
+
+### 8020
+
+After deciding on full-auto, we took almost the entire Guitar project apart.  We had to redesign the 8020 structure.  The old design had a huge cubby-hole for a chair for someone to sit in as they strummed, and we needed more space for our electronics.  When the project was basically just a pile of parts, we made some acrylic paneling for the bottom and moved the air compressor.  We were able to reuse a lot of the 8020 parts, only needing to machine one new one.  In the end we had two new panels for electronics.
 
 ### Electrical
 
+We removed the slushengine and installed an ODrive.  We updated the Arduino communication to RS-485. 
+
+We added more solenoids to control additional pistons.  We redid all the wiring to the pistons.
+
+We added an audio compressor for the Guitar audio.  We added a MIDI synthesizer.  We added a 4-channel mixer to combine to Guitar and Synth prior to the amp.  
+
+We expanded the electronics to two panels after redesigning the 8020 structure.
+
+We added a 5 volt power supply and fuse-box to power the amp, raspberry pi, synthesizer, and monitor.  
+
+We fully organized all of the wiring in the project.
+
 ### Guitar Modifications
 
+The Guitar was heavily modified throughout the year.  The first main modification was to find and lathe new bolts for the bridge.  These new bolts would have a threaded hole to which we could attach the mute-pistons.  This plan was abandoned, but the modified bridge bolts remain.
+
+We added machine-screw wood nut-inserts to replace the old wood screws.  The wood screws were getting loose and machine screws would be more useable.  
+
+We modified the wiring inside of the Guitar to get rid of the Volume and Tone knobs for both the pickups.  We moved the location of the audio jack to the back of the Guitar.
+
+Lastly, we ended up replacing the truss-rod.  In an attempt to adjust the angle of the neck by tightening the truss-rod, we stripped socket.  We tried further tightening it with a pair of pliers, eventually causing the truss-rod to break out and tear off most of the fretboard.  This revealed that the truss-rod was bent beyond repair.  We took the fretboard completely off, removed the truss-rod, and ordered a new one.  The new one required us to dremel and route a larger slot.  We re-glued down the fretboard and repainted/sealed any obvious broken paint spots.
+
 ### Casing
+
+To prevent little people from hurting themselves or (more importantly) the Guitar, we built and installed a covering over the things that moved.  We also designed a cover for the strings, but did not have time to bend and install it.
+
+The cover also reduced the 
 
 ## Software
 
