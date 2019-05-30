@@ -92,8 +92,18 @@ A `Callable` can now easily respond to the master if desired.
 For example, to create a `Callable` that multiplies a number by 3 and returns it:
 
 ```
+#include <SoftwareSerial.h>
+
+void setup() {
+  serialSlave.open(115200, 12, 40);
+}
+
+void loop() {
+
+}
+
 Callable callables[] = {
-  {"my_func", myFunc}
+  {"triple", myFunc}
 }
 
 byte numberOfExternalCallables = sizeof(callables) / sizeof(Callable); //required
@@ -122,7 +132,7 @@ This is super powerful.  To use the `Callable` that multiplies numbers by 3, all
 from SerialMaster import SerialMaster, Arduino 
 
 address = 12
-my_arduino = Arduino(SerialMaster(), address)
+my_arduino = Arduino(SerialMaster(baud=115200), address)
 
 print(my_arduino.my_func(13)) # prints 39
 ```
@@ -130,6 +140,8 @@ print(my_arduino.my_func(13)) # prints 39
 If you have multiple Arduino objects, you should pass the same `SerialMaster` to all of them.
 
 The library and hardware comfortably supports baud rates up to 115200, and has been used in several projects since the beginning of the year including the Air Guitar, Digital Music Box, and Gumball Machine.
+
+For more (mostly up-to-date) information, see [Week 03: RS485](https://github.com/n-wach/Portfolio/wiki/Week-03:-RS485).
 
 ***
 
