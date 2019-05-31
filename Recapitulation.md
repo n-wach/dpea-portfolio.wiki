@@ -233,13 +233,33 @@ The Arduino used the RS-485 communication library.  It had 3 callables:
 
 ### hardware.py
 
+Connecting the software to the hardware.
+
 #### MIDI Device
+
+Wrapper class for a MIDI output device.  Can wrap a `pidev.Arduino` with a `forward_midi` and `reset_midi`, or a `mido` output device.  Supports sending messages in chunks of raw data if device is Arduino to reduce packet count.  
+
+Has helper functions capable of sending timed MIDI messages for playback that won't fall behind.  Can also mute all notes and reset all instruments.
 
 #### Hardware States
 
+Represents a motor position and described the corresponding valid Piston positions and their notes on the Guitar.
+
+Can specify a list of bad-sounding pistons or skip entire rows that are bad.
+
+An important feature of the Guitar, and a fact the codebase heavily relies on, is the fact that a group of notes playable within 4 frets can only be played one way.  That means we don't need to figure out how to play them for each tabulation--there's only one, and it can be quickly calculated at runtime.
+
 #### Guitar
 
+The Guitar combines the Arduino and the ODrive into one object.   A Guitar can emulate its motor, which uses simple linear interpolation and saved timing data.  A Guitar can emulate its pistons, which can send played notes to a specified `midi_device`.  
+
+The Guitar has several safety features to prevent damaging pistons.  For this reason, only interface with the pistons and motor through the Guitar class.
+
+The `EmulatedODriveAxis` is capable of linear position interpolation using pre-recorded timing data.  It proved to be extremely useful in reducing our startup time as we no longer had to wait for ODrive acquisition, calibration, and homing.  When emulating pistons and sending notes to the synth, the Guitar could simulate real hardware conditions without any of the hardware.  We were capable of testing how songs would sound from multiple computers, or even from home.
+
 ### composer.py
+
+Responsible for figuring out how to play a song.
 
 #### Standardized MIDI
 
@@ -257,6 +277,8 @@ The Arduino used the RS-485 communication library.  It had 3 callables:
 
 ### conductor.py
 
+Responsible for orchestrating playback of a song and communicating with the GUI.
+
 #### Conductor
 
 #### Path Node
@@ -265,11 +287,13 @@ The Arduino used the RS-485 communication library.  It had 3 callables:
 
 ### GUI
 
+Oh boy...
+
 ***
 
 # Newton's Cradle
 
-
+Redid UI, optimized stepper movements.
 
 ***
 
@@ -277,7 +301,17 @@ The Arduino used the RS-485 communication library.  It had 3 callables:
 
 ## Arduino
 
+RS-485
+
+Relatively simply program
+
+Handles all MIDI stuff without talking to Pi.
+
 ## GUI
+
+Way of controlling the tracks on the Arduino, and the ODrive motor speed.
+
+Can also visualize existing songs and provides an easy way to assemble them.
 
 ***
 
@@ -287,9 +321,14 @@ The Arduino used the RS-485 communication library.  It had 3 callables:
 
 ### Window Providers
 
+`sdl2` vs `egl_rpi`
+
+GPU memory split
+
 ### Disabling Desktop
 
-## Magnetic Trees
+Performance, touch pass-through
 
 ## MIDI Synth board
 
+Board for turning on synthesizer.
