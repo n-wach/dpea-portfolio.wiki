@@ -257,23 +257,63 @@ The Guitar has several safety features to prevent damaging pistons.  For this re
 
 The `EmulatedODriveAxis` is capable of linear position interpolation using pre-recorded timing data.  It proved to be extremely useful in reducing our startup time as we no longer had to wait for ODrive acquisition, calibration, and homing.  When emulating pistons and sending notes to the synth, the Guitar could simulate real hardware conditions without any of the hardware.  We were capable of testing how songs would sound from multiple computers, or even from home.
 
-### composer.py
+### composing.py
 
 Responsible for figuring out how to play a song.
 
 #### Standardized MIDI
 
+This handles the initial analysis and preparation of a MIDI file using `mido`:
+
+1. Merges all tracks into one
+2. Goes through all messages once:
+    1. Creates a list of all instruments used in the song
+    2. Records the maximum and minimum velocities for notes in the song
+3. Goes through all messages again:
+    1. Removes all delays before the first note is heard so the song starts immediately
+    2. Updates message `time` attribute to be duration in seconds
+    3. Turns `note_on` messages with `velocity` of `0` to be `note_off`
+    4. Rescales message `velocity` attribute to be between 100 and 127 so everything is audible
+
 #### Simplifier
+
+The simplifier is capable of taking a list of notes and removing at least one of them to produce a simpler chord.
+
+To do this, it uses the `music21` analysis library.
 
 #### Frame
 
+A frame represents a single moment in the song for the Guitar hardware.  It contains a group of notes to play on the Guitar and a duration to hold them.  These notes are split into sustained notes from the previous frame, and rising notes that are starting this frame.
+
+It also contains a list of MIDI messages to send to the synth during the frame.
+
 #### Framer
+
+The `Framer` reads through a `StandardizedMidiSong`'s messages and determines which notes should be played by the Guitar, and which should be played by the Synth.  When it encounters a delay between notes for the Guitar, it creates a new `Frame`.  It also keeps track of the times between repeated notes and adds delays between them to compensate for the minor delays of the pistons.
 
 #### Tabulation
 
+A tabulation simply represents a way to play a group of notes.  It quite simply holds a Frame and a possible HardwareState that can play it.
+
 #### Tabulator
 
+The Tabulator takes a frame and produces a list of Tabulations.  If a frame cannot be played, the frame is sent to the Simplifier to remove notes.  This process is repeated until a tabulation exists.  A tabulation will always exist eventually.  
+
+An important note about simplification is that when a note is removed from a frame, it is removed from all subsequent frames until it is lifted.  This means a long note that is stopped to be able to play some other note will not be replayed and ruin the song.
+
 #### Song
+
+A song begins its life as a list of `Frames` from the `Framer`.  In order to play a song, it must calculate a `path` through the song.  A `path` is a list of `tabulations`.  The path is generated using a weighted graph from `networkx`.  Each node is a possible tab.  For each frame, a node is generated for each tab.  These tabs are only connected to a node in the following frame if one has no notes or if they are on the same fret.  Each edge is weighted based on the pre-recorded motor movement time.  The path is generated between the first and last tabulations, minimizing motor movement.
+
+#### Steps to produce a playable Path:
+
+```python3
+midi = StandardizedMidiSong("path to your file...")
+frames = Framer.generate_frames_from_midi(midi, guitar, midi.num_tracks == 1)
+song = Song(frames)
+path = song.get_path(guitar) # pass a Guitar object to use its the motor data for weighting
+```
+
 
 ### conductor.py
 
