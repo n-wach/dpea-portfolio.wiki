@@ -321,6 +321,25 @@ Responsible for orchestrating playback of a song and communicating with the GUI.
 
 #### Conductor
 
+The Conductor was the overarching controller of the Guitar's software.  The Conductor managed the creation of `Guitar` objects and playback of a song on a seperate thread.  
+
+The Conductor starts a new Thread, the `play_thread`, which is what actually interacts with the hardware and file system.  This Thread is controlled through a series of `threading.Event`s.  These events are triggered via the static `play_song`, `stop_song`, `pause`, `resume`, `set_use_synth`, and `seek_time` functions of the Conductor.
+
+The actual `play_thread` loop is rather complicated, as it must correctly handle the states of the Events and allow seeking.  Basically, it performs the following:
+
+* Wait until not paused
+* Wait until a Path is defined
+* Make sure not at the end of a Path, if so, run `Conductor.ON_COMPLETE` and pause
+* Fetch the current Node of the Path
+* If no pistons are down, begin moving the motor to the Node's HardwareState
+* Increase the amount of time the Conductor's been playing the Song
+* Wait for the remaining duration of the Node (the motor may be moving during this time)
+* Set the Pistons and Motor position and waits for them to catch up
+* If set to play MIDI, play all of the Node's MIDI Messages, respecting their durations and using buffering
+* Increment the current Node and repeat
+
+The Conductor also provides a `get_active_guitar_info` function.  The UI interacts with the hardware solely through the Conductor.
+
 #### Path Node
 
 #### Song Cache
