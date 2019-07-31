@@ -147,6 +147,10 @@ For more (mostly up-to-date) information, see [Week 03: RS485](https://github.co
 
 # Air Guitar
 
+![Whole Guitar Top](https://i.imgur.com/UkkMAR2.jpg)
+
+![Whole Guitar](https://i.imgur.com/blTyF71.jpg)
+
 I worked on the Air Guitar with Jack Pearson and Jacob Dorny.
 
 The project underwent a profound transformation through the year.  The original vision was to have pistons make chords, and then signal a user when to strum.  This was abandoned for a few reasons, leading to the current autonomous, self-playing guitar.
@@ -173,11 +177,15 @@ We next tried installing the pistons at the end of the strings, where the string
 
 When we decided to embrace autonomous mode and abandon strumming, around [Week 24](https://github.com/n-wach/Portfolio/wiki/Week-24:-Committing-to-Full-Autonomous), we worked to move the 6 pistons used for muting to the carriage.  This would give us 4 rows of pistons, capable of playing 4 frets.  This made a **huge** difference in our ability to play songs.
 
+![Pistons](https://i.imgur.com/Xuvm2Zt.jpg)
+
 The pistons can be easily bent when used incorrectly, such as when missing a string.  Their compressor also fills with water after a month, which can cause condensation and water damage to the inside of the pistons.
 
 Piston tubing was organized using tube holders I 3d-printed out of TPU at home.
 
 We experimented with piston and solenoid noise, and learned that adding long tubes to the exhaust was the best way to reduce noise.
+
+![Tubes](https://i.imgur.com/wCfqOAq.jpg)
 
 ### Linear Slider
 
@@ -200,6 +208,8 @@ We expanded the electronics to two panels after redesigning the 8020 structure.
 We added a 5 volt power supply and fuse-box to power the amp, raspberry pi, synthesizer, and monitor.  
 
 We fully organized all of the wiring in the project.
+
+![Electrical](https://i.imgur.com/0Qd72RC.jpg)
 
 ### Guitar Modifications
 
@@ -366,7 +376,21 @@ Even the most complicated songs, once pathed, now only take up a few kilobytes o
 
 ### GUI
 
-Oh boy...
+The GUI was created mainly by Jack Pearson.  Features include:
+
+* Album art
+* Song rating system
+* Best Songs screen which uses statistics and ratings to suggest top songs
+* Live animation of Guitar
+* Ability to seek through a song
+
+Pictures:
+
+![Best Songs Screen](https://i.imgur.com/qFeDZuf.jpg)
+
+![All Songs Screen](https://i.imgur.com/B1lSnNQ.jpg)
+
+![Playing Screen](https://i.imgur.com/WojEmVi.jpg)
 
 ***
 
