@@ -398,7 +398,19 @@ Pictures:
 
 # Newton's Cradle
 
-Redid UI, optimized stepper movements.
+A few months into the year, I took a break from the Guitar to revamp an older project, the Newton's Cradle:
+
+![Full Cradle](https://i.imgur.com/hIQGFM9.jpg)
+
+My main contribution was a new GUI.  Working on the new GUI taught me a lot about [Kivy](https://kivy.org), especially graphics, touch events and animations.  The GUI is very easy to use.  You can drag the balls to the desired location on the screen, then press a button to cause the machine to release them from there.
+
+![Cradle GUI](https://i.imgur.com/oyjbdUd.jpg)
+
+I also rewrote some of the hardware interfacing code to be faster.
+
+Because the Newton's Cradle slowly falls out of calibration, and can't always be recalibrated to the same spot, it was important for us to have a way to fine tune the stepper positions.  To do this, I created a very useful widget for the Admin Screen.  This widget is constructed with a variable name.  It loads values from a JSON file, and writes them to the global variable of the same name.  The widget contains a label to display the current value, and +/- buttons to adjust the value.  It automatically updates the global variable and saves to the JSON file.  Several of these widgets were added to the AdminScreen to allow calibrating the exhibit without modifying source.
+
+![Cradle Admin Screen](https://i.imgur.com/ZGtnQgT.jpg)
 
 ***
 
