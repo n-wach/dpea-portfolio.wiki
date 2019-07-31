@@ -1,6 +1,6 @@
 **[Home](https://github.com/n-wach/Portfolio/wiki)**
 
-**[Recapitulation](https://github.com/n-wach/Portfolio/wiki/Recapitulation)**
+**[Recap](https://github.com/n-wach/Portfolio/wiki/Recapitulation)**
 
 **[Week 03: RS485](https://github.com/n-wach/Portfolio/wiki/Week-03:-RS485)**
 
