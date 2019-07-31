@@ -340,9 +340,29 @@ The actual `play_thread` loop is rather complicated, as it must correctly handle
 
 The Conductor also provides a `get_active_guitar_info` function.  The UI interacts with the hardware solely through the Conductor.
 
+#### Song Cache
+
+On our trip to MOXI, we discovered the importance of minimizing time between when a user clicks on a song and when the Guitar starts to play.  We couldn't afford to reread, frame, tabulate and path every song.  Our early strategy was to keep the paths in memory, after having pathed them.  Quite simply, the Conductor would saved any new paths to a dict, where the key was the name of the Song.  This worked, but the dictionary needed to be repopulated on every startup.  It also began to use a lot of memory as we continued to add songs.
+
+Thus, the SongCache was created.  It manages a folder containing all of the paths of our songs.  The paths are saved as a [pickled](https://docs.python.org/3/library/pickle.html) `list` of `Nodes`.  All songs are now loaded by calling to the SongCache's `fetch_path` function.
+
+If the Song has already been pathed with the current algorithms, a path is unpickled from the disk and returned.  Otherwise, the path is generated, pickled to the disk, and returned.
+
+The SongCache can be disabled, and has functions to help populate the cache with all possible Songs.
+
 #### Path Node
 
-#### Song Cache
+One problem I encountered with the SongCache, was circular references within the Path.  Furthermore, the Nodes contained references to lots of information unnecessary for playback, which slowed down pickling and unpickling while also consuming more disk space.  The solution was to create a minimal `PathNode` which was a stripped down node from the Song's path.  It saves the following:
+
+* frame.all_notes
+* frame.midi_messages
+* frame.guitar_channel
+* frame.previous_frame.all_notes if frame.previous_frame else []
+* frame.duration
+* frame.msg_duration
+* tabulation.state
+
+Even the most complicated songs, once pathed, now only take up a few kilobytes of space.
 
 ### GUI
 
