@@ -416,19 +416,52 @@ Because the Newton's Cradle slowly falls out of calibration, and can't always be
 
 # Music Box
 
+The Digital Music Box project consists of a spinning drum with 12 tracks.  The drum is filled with holes which magnetically hold steel pins.  As the drum is rotated by a motor, the pins move over 12 barrel metal detectors.  Each detector is configured through the GUI to correspond to a specific note and instrument.  By moving pins and settings notes, people can make songs.  
+
+The Raspberry Pi displayed the GUI and communicated with the Arduino and an ODrive.  The ODrive controlled the motor used to rotate the drum.  The Arduino read the sensors, controlled an LED strip, and sent MIDI messages to a MIDI synth.
+
+## Raspberry Pi and GUI
+
+![Track config GUI](https://i.imgur.com/Y5gefZa.jpg)
+
+As with the Guitar, the majority of the Music Box GUI was made by Jack Pearson.  
+
+I personally added a screen that displayed instructions to recreate Twinkle Twinkle Little Star and Ode to Joy, which could be easily expanded for any new song. 
+
+Each track has a color to help distinguish it from the other tracks.  The track has a hue corresponding to the instrument, and a varying saturation corresponding to the note.  These colors are mirrored by an LED strip next to the metal detectors.  In addition, the LED brightness changes when a sensor is triggered.
+
+![Song loading GUI](https://i.imgur.com/Dt7AWlz.jpg)
+
 ## Arduino
 
-RS-485
+I also worked with Jacob Dorny to write the Arduino slave that handled the sensors and MIDI output.  This was built upon my RS485 communication framework and was pretty easy to implement.  The program contained 3 `Callable`s:
 
-Relatively simply program
+* `reset_midi` - sends `all_off` commands to all 16 midi channels
+* `forward_midi` - forwards packet data to MIDI device, used for updating channel programs
+* `set_track` - used to configure a `Track`
 
-Handles all MIDI stuff without talking to Pi.
+The program contained an array of 12 `Track` structs:
 
-## GUI
+```C
+struct Track {
+  byte pin;
+  byte previousState;
+  byte note;
+  byte volume;
+  byte channel;
+  byte led_id;
+  byte sat;
+  int hue;
+};
+```
 
-Way of controlling the tracks on the Arduino, and the ODrive motor speed.
+`set_track` took a track index, and set it's channel (instrument), note, and HSV color info.
 
-Can also visualize existing songs and provides an easy way to assemble them.
+The color's HSV value depends whether or not the corresponding sensor is triggered.  The Arduino's main loop is constantly checking the sensors and updating the LED strip and sending commands to the synth when there is a change.
+
+The Arduino worked very well.  It did take a while to properly initialize the LED strip (Adafruit NEOPixel strip), and there were some edge cases that needed addressing.  For instance, if a track changed while its note was being played, it wouldn't turn off.  This was fixed by turning off a track's note if it was changing.
+
+This project was successful at Maker Faire, and Jack polished my song composition GUI over the Summer.
 
 ***
 
@@ -436,16 +469,52 @@ Can also visualize existing songs and provides an easy way to assemble them.
 
 ## Kivy and Raspberry Pi
 
+Graphical lag is unavoidable on a Pi, but there are a few things you can do to mitigate it.
+
 ### Window Providers
 
-`sdl2` vs `egl_rpi`
+One of the most common issues we encountered when working with Kivy on Raspberry Pi was that of a missing or misconfigured Window Provider.
 
-GPU memory split
+On Raspberry Pi, you want to use `egl_rpi`.  Alternatives like `sdl2` do not run on the GPU.  They run on the CPU and will be incredible laggy.  
+
+When you do switch to `egl_rpi`, you might get a black or white screen instead of seeing your app.  Your program may seem to work for a while before glitching out graphically, crashing, and/or spewing errors.
+
+This problem is caused by a lack of GPU memory for `egl_rpi`.  To solve, edit the `GPU Memory Split` under the advanced options of `raspi-config`.  We used at least 512 MB on all `egl_rpi` projects.
 
 ### Disabling Desktop
 
-Performance, touch pass-through
+Another (moderate) performance hog is the Raspbian Desktop.  For whatever reason, Kivy is drawn over the Desktop, but the Desktop remains behind Kivy.  All touch events are sent to both Kivy and the Desktop.  That means someone can easily tap in certain areas to turn off the Pi, change settings, open a browser and play (youtube)[https://www.youtube.com/watch?v=dQw4w9WgXcQ], etc.
+
+Once your project is ready to deploy, we recommend disabling the Desktop.  This can be done in `raspi-config`, `Advanced`, and `Boot/CLI`.  Select `CLI Autologin`.  To restore the desktop, set it to `Desktop Autologin`.
+
+If your Window Provider is `egl_rpi`, your project should still correctly run without a Desktop, and you should notice a slight increase in speed.
+
+### Graphical Simplification and Resolution
+
+You can greatly speed up your GUI by simplifying your Kivy Screens.  Don't use too many widgets (such as long scrolling lists).  Whenever possible, use images or text instead of `canvas` elements--these are expensive.  Beware that heavy use of high-resolution images can slow down your GUI and consume excessive GPU memory.  Be sure to frequently clear the Kivy Image caches if you need lots of high resolution images.
+
+You can hide lag by removing responsive Widgets like sliders or scroll panes.
+
+If you still need to speed things up, consider reducing your display resolution, but only do this if necessary.
 
 ## MIDI Synth board
 
-Board for turning on synthesizer.
+For both the Guitar and Music Box projects, we relied heavily on MIDI.  MIDI is pretty great, but it's also pretty old.  Nowadays, most synthesizers are entirely software packages.  Windows even ships with a built in MIDI synth (this allowed us to emulate the Guitar on Windows).  However, we were unsure about the performance implications of a software synth on a Raspberry Pi.  We decided to use a standalone one we found on Amazon.  It ended up being super simple to use, but it took a while to get it useable.
+
+### Connectors
+
+The only way we can send MIDI messages to the synth is through the MIDI port.  MIDI uses current control, so it's incompatible with a simple digital pin.  However there exist diagrams online explaining how to produce one.
+
+Following one of these, we purchased a solderable MIDI male adapter, soldered some resistors in it, and brought it out to a simple 3 pin +/-/Signal jack for use with our Arduino boards.  It worked.
+
+### Power
+
+
+
+### Why not a Software Synth?
+
+Someone should properly investigate software synthesizers on a Raspberry Pi.  We avoid them on the Guitar because we couldn't afford to use CPU time on anything besides the core Conductor loop and hardware calls.  Doing anything else caused us to fall out of rhythm.  The music box was given to us with very little time before Makerfaire. We knew the synth worked, and didn't want to mess with anything else.  Furthermore, the Arduino slave was monitoring the sensors and, being a slave, was incapable of sending updates to the Raspberry Pi.  By having our synth, we could control sounds at a level very close to the sensors to minimize latency.
+
+# That's it!
+
+That's it for my recap of my time in the DPEA senior year.  For more info, check out my individual Portfolio Entries or send me an email.  If you're a student in the DPEA and have any questions specifically about the Guitar or Music Box, Mr. Harlow can provide you with my phone number and I would be happy to come by and explain.
