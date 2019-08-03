@@ -463,6 +463,10 @@ The Arduino worked very well.  It did take a while to properly initialize the LE
 
 This project was successful at Maker Faire, and Jack polished my song composition GUI over the Summer.
 
+It's still a mess though:
+
+![A mess](https://i.imgur.com/0cv4d7o.jpg)
+
 ***
 
 # Other contributions
@@ -509,7 +513,23 @@ Following one of these, we purchased a solderable MIDI male adapter, soldered so
 
 ### Power
 
+The MIDI Synth came with a battery, and we kept it plugged in most of the time, so it stayed charged.  However, we learned of several problems when it came time to plug it into the Guitar's power systems.  For one thing, it wouldn't keep a charge for very long--about 5 hours on standby.  Because we couldn't keep the synth always-on, we had to turn it on and off.  This was complicated because, to turn it on, you had to hold a power button down for 2 seconds then release it.
 
+Our solution to the power problem was simple, we took out the battery and saw it's max voltage was 4.7v.  Then we got an adjustable voltage regulator and put it in place of the battery, drawing on our 5v supply.  
+
+To turn on the device, I first investigated the power button circuitry, but was unable to make sense of it.  I did, however, notice that bringing a specific pin of the button to 4.7v for two seconds, then dropping it to 0 turned on the device.  An important note: keeping it high caused the MIDI synth to malfunction after about 20 seconds.
+
+This meant that, in order to turn the synth on, I needed to produce a 2 second pulse when the project's power was turned on, then never again send a pulse (that would turn it off).
+
+Using an Arduino was a bad idea because it would send pulses whenever the program was restarted (code updated, etc).
+
+I eventually made my own circuit on a breadboard.  It uses a 555 timer with some large resistors and capacitors to produce a 2 second timer.  It is a monostable circuit, and to generate the initial pulse I used a capacitor.  The cap allows current to flow initially, but then stops once it is saturated.  This pulse of current triggers the monostable 555 timer once and it releases 2 seconds of 4.7v.  It is never triggered again until the project power turns off, the trigger cap drains, and the power turns on again.
+
+For the Guitar, the setup was messy, on an actual breadboard.  For the music box, I soldered the circuit, and am pretty proud how clean it turned out.  It contains a voltage regulator to drop the 5v to 4.7.  It sends the voltage to the synth.  The 555 operates off the 4.7v, and sends the pulse out another wire into the synth.  The synth wires were soldered into the device.
+
+![Big synth pic](https://i.imgur.com/xWLYG3p.jpg)
+
+![Close up](https://i.imgur.com/zm1XY8F.jpg)
 
 ### Why not a Software Synth?
 
