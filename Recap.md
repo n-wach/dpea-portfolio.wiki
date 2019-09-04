@@ -105,7 +105,7 @@ void loop() {
 }
 
 Callable callables[] = {
-  {"triple", myFunc}
+  {"my_func", myFunc}
 }
 
 byte numberOfExternalCallables = sizeof(callables) / sizeof(Callable); //required
